@@ -3,27 +3,34 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'group/button inline-flex text-accent-ink shrink-0 justify-center items-center rounded-sm',
+  'group/button inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-focus data-disabled:pointer-events-none data-disabled:opacity-50',
   {
     variants: {
       variant: {
-        default: 'bg-accent hover:bg-primary/80 font-semibold'
+        primary: 'bg-accent text-on-accent hover:bg-accent-hover',
+        outline: '',
+        ghost: '',
+        inverse: '',
+        tonal: '',
+        danger: ''
       },
       size: {
-        default: 'px-3 py-2 text-body-s gap-2'
+        small: 'h-9 px-4 rounded-full text-button-sm',
+        medium: 'h-11 px-5.5 rounded-full text-button',
+        large: 'h-11.5 px-6 rounded-3xl text-button'
       }
     },
     defaultVariants: {
-      variant: 'default',
-      size: 'default'
+      variant: 'primary',
+      size: 'small'
     }
   }
 );
 
 function Button({
   className,
-  variant = 'default',
-  size = 'default',
+  variant,
+  size,
   ...props
 }: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
   return (
