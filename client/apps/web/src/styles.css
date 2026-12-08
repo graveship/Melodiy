@@ -395,7 +395,11 @@
   font-family: var(--font-icon);
   font-size: var(--text-icon);
   line-height: 1;
-  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
   font-weight: normal;
   font-style: normal;
   letter-spacing: normal;

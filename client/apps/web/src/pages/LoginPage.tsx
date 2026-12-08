@@ -10,9 +10,15 @@ function LoginPage() {
         <Button size={'small'}>Login</Button>
       </div>
       <div className="flex gap-x-10 items-center">
-        <Button size={'large'} disabled>Upload</Button>
-        <Button size={'medium'} disabled>Register</Button>
-        <Button size={'small'} disabled>Login</Button>
+        <Button size={'large'} disabled>
+          Upload
+        </Button>
+        <Button size={'medium'} disabled>
+          Register
+        </Button>
+        <Button size={'small'} disabled>
+          Login
+        </Button>
       </div>
     </div>
   );
