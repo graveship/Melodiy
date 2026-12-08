@@ -3,22 +3,53 @@ packages:
   - 'packages/*'
 
 catalog:
-  "@biomejs/biome": "2.4.14"
-  "@tailwindcss/vite": "4.1.18"
-  "@tanstack/devtools-vite": "0.6.0"
-  "@tanstack/history": "1.161.6"
-  "@tanstack/react-devtools": "0.10.2"
-  "@tanstack/react-router": "1.169.1"
-  "@tanstack/react-router-devtools": "1.166.13"
-  "@tanstack/router-plugin": "1.132.0"
-  "@types/node": "25.6.0"
-  "@types/react": "19.2.14"
-  "@types/react-dom": "19.2.3"
-  "@vitejs/plugin-react": "6.0.1"
-  react: "19.2.5"
-  react-dom: "19.2.5"
-  tailwindcss: "4.1.18"
-  tailwind-merge: "3.6.0"
-  typescript: "6.0.3"
-  vite: "8.0.10"
-  vitest: "4.1.5"
+  # tooling
+  "@biomejs/biome": "2.6.10"
+  "@types/node": "26.6.11"
+  typescript: "7.0.2"
+
+  # react
+  react: "19.3.1"
+  react-dom: "19.3.1"
+  "@types/react": "19.3.3"
+  "@types/react-dom": "19.3.0"
+
+  # tanstack
+  "@tanstack/devtools-vite": "0.8.7"
+  "@tanstack/history": "1.162.5"
+  "@tanstack/react-devtools": "0.10.15"
+  "@tanstack/react-router": "1.171.0"
+  "@tanstack/react-router-devtools": "1.167.5"
+  "@tanstack/router-plugin": "1.170.1"
+  
+  # build
+  vite: "8.4.1"
+  "@vitejs/plugin-react": "6.3.1"
+
+  # styling / ui
+  tailwindcss: "4.3.5"
+  "@tailwindcss/vite": "4.3.5"
+  "@tailwindcss/typography": "0.5.20"
+  tailwind-merge: "3.7.3"
+  clsx: "2.1.1"
+  class-variance-authority: "0.7.1"
+  lucide-react: "1.88.0"
+  "@base-ui/react": "1.9.0"
+  
+  # testing
+  vitest: "5.1.2"
+  "@testing-library/react": "16.3.3"
+  "@testing-library/dom": "10.4.2"
+  jsdom: "31.0.1"
+
+permissions:
+  "@tanstack/devtools-vite":
+    skills: true
+  "@tanstack/react-router":
+    skills: [react-router, router-query]
+  "@tanstack/router-plugin":
+    skills: true
+
+skills:
+  dirs:
+    - .claude/skills
