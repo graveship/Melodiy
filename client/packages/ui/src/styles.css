@@ -1,0 +1,429 @@
+/*
+ * Melodiy design tokens — generated from the Figma file
+ * "Melodiy V3 — Design System & Screens" (variables, text styles, effect styles).
+ *
+ * Layers:
+ *   :root   → primitives (raw palette, not exposed as utilities)
+ *   @theme  → semantic tokens (exposed as Tailwind utilities)
+ *
+ * Colour tokens use Tailwind's per-utility namespaces so class names read
+ * naturally: --background-color-card → bg-card, --text-color-muted → text-muted,
+ * --border-color-strong → border-strong. --color-* tokens work everywhere.
+ * 
+ * The Figma File has been updated to use the same variables below to make it easier to match variables between components.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Manrope:wght@400..800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&family=Material+Icons+Round&display=swap");
+@import "tailwindcss";
+@source "./";
+
+/* ───────────────────────── Primitives ───────────────────────── */
+:root {
+  /* Neutral */
+  --neutral-950: #0c0c10;
+  --neutral-925: #131318;
+  --neutral-900: #15151b;
+  --neutral-875: #17171c;
+  --neutral-850: #1b1b22;
+  --neutral-800: #22222a;
+  --neutral-ink: #080812;
+  --white: #ffffff;
+
+  /* Coral (brand) */
+  --coral-100: #ffb3bd;
+  --coral-200: #ff9aa6;
+  --coral-300: #ff8a98;
+  --coral-400: #ff7383;
+  --coral-500: #ff5a6e;
+  --coral-600: #e0384c;
+  --coral-ink: #2a0710;
+
+  /* Hues */
+  --green-300: #8be3a8;
+  --yellow-300: #ffd36b;
+  --blue-300: #9cc4ff;
+  --purple-300: #d7a6ff;
+
+  /* White alpha */
+  --white-alpha-04: rgb(255 255 255 / 0.04);
+  --white-alpha-05: rgb(255 255 255 / 0.05);
+  --white-alpha-06: rgb(255 255 255 / 0.06);
+  --white-alpha-07: rgb(255 255 255 / 0.07);
+  --white-alpha-08: rgb(255 255 255 / 0.08);
+  --white-alpha-09: rgb(255 255 255 / 0.09);
+  --white-alpha-10: rgb(255 255 255 / 0.1);
+  --white-alpha-11: rgb(255 255 255 / 0.11);
+  --white-alpha-12: rgb(255 255 255 / 0.12);
+  --white-alpha-14: rgb(255 255 255 / 0.14);
+  --white-alpha-16: rgb(255 255 255 / 0.16);
+  --white-alpha-18: rgb(255 255 255 / 0.18);
+  --white-alpha-20: rgb(255 255 255 / 0.2);
+  --white-alpha-25: rgb(255 255 255 / 0.25);
+  --white-alpha-30: rgb(255 255 255 / 0.3);
+  --white-alpha-35: rgb(255 255 255 / 0.35);
+  --white-alpha-40: rgb(255 255 255 / 0.4);
+  --white-alpha-45: rgb(255 255 255 / 0.45);
+  --white-alpha-50: rgb(255 255 255 / 0.5);
+  --white-alpha-55: rgb(255 255 255 / 0.55);
+  --white-alpha-60: rgb(255 255 255 / 0.6);
+  --white-alpha-62: rgb(255 255 255 / 0.62);
+  --white-alpha-65: rgb(255 255 255 / 0.65);
+  --white-alpha-70: rgb(255 255 255 / 0.7);
+  --white-alpha-75: rgb(255 255 255 / 0.75);
+
+  /* Black alpha */
+  --black-alpha-25: rgb(0 0 0 / 0.25);
+  --black-alpha-60: rgb(0 0 0 / 0.6);
+
+  /* Coral alpha */
+  --coral-alpha-05: rgb(255 90 110 / 0.05);
+  --coral-alpha-08: rgb(255 90 110 / 0.08);
+  --coral-alpha-10: rgb(255 90 110 / 0.1);
+  --coral-alpha-14: rgb(255 90 110 / 0.14);
+  --coral-alpha-35: rgb(255 90 110 / 0.35);
+  --coral-alpha-45: rgb(255 90 110 / 0.45);
+  --coral-alpha-50: rgb(255 90 110 / 0.5);
+  --coral-alpha-55: rgb(255 90 110 / 0.55);
+  --coral-alpha-60: rgb(255 90 110 / 0.6);
+
+  /* Scrim */
+  --scrim-66: rgb(4 4 8 / 0.66);
+}
+
+/* ───────────────────────── Semantic theme ───────────────────────── */
+@theme {
+  /* ── Font families ── */
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --font-icon: "Material Symbols Rounded";
+  --font-icon-filled: "Material Icons Round";
+
+  /* ── Backgrounds (bg-*) ── */
+  --background-color-canvas: var(--neutral-875);
+  --background-color-app: var(--neutral-950);
+  --background-color-card: var(--neutral-925);
+  --background-color-modal: var(--neutral-900);
+  --background-color-menu: var(--neutral-850);
+  --background-color-popover: var(--neutral-800);
+
+  /* ── Surfaces (bg-surface-*) ── */
+  --background-color-surface-subtle: var(--white-alpha-04);
+  --background-color-surface: var(--white-alpha-05);
+  --background-color-surface-muted: var(--white-alpha-06);
+  --background-color-surface-hover: var(--white-alpha-07);
+  --background-color-surface-strong: var(--white-alpha-08);
+  --background-color-surface-pressed: var(--white-alpha-09);
+  --background-color-surface-active: var(--white-alpha-10);
+  --background-color-surface-hover-strong: var(--white-alpha-11);
+  --background-color-surface-selected: var(--white-alpha-12);
+  --background-color-surface-emphasis: var(--white-alpha-14);
+  --background-color-surface-inverse: var(--white);
+
+  /* ── Overlays (bg-overlay-*) ── */
+  --background-color-overlay-scrim: var(--scrim-66);
+  --background-color-overlay-glass: var(--black-alpha-25);
+  --background-color-overlay-chip: var(--black-alpha-60);
+  --background-color-overlay-tint-top: var(--neutral-ink);
+
+  /* ── Borders (border-*) ── */
+  --border-color-subtle: var(--white-alpha-06);
+  --border-color-default: var(--white-alpha-08);
+  --border-color-input: var(--white-alpha-10);
+  --border-color-strong: var(--white-alpha-16);
+  --border-color-dashed: var(--white-alpha-18);
+  --border-color-control: var(--white-alpha-20);
+  --border-color-control-strong: var(--white-alpha-25);
+  --border-color-focus: var(--coral-alpha-50);
+  --border-color-accent: var(--coral-alpha-35);
+  --border-color-accent-strong: var(--coral-alpha-45);
+  --border-color-following: var(--coral-alpha-60);
+
+  /* ── Text (text-*) ── */
+  --text-color-primary: var(--white);
+  --text-color-secondary: var(--white-alpha-75);
+  --text-color-icon: var(--white-alpha-70);
+  --text-color-soft: var(--white-alpha-65);
+  --text-color-nav: var(--white-alpha-62);
+  --text-color-tertiary: var(--white-alpha-60);
+  --text-color-muted: var(--white-alpha-55);
+  --text-color-subtle: var(--white-alpha-50);
+  --text-color-faint: var(--white-alpha-45);
+  --text-color-placeholder: var(--white-alpha-40);
+  --text-color-disabled: var(--white-alpha-35);
+  --text-color-heart-off: var(--white-alpha-30);
+  --text-color-accent: var(--coral-300);
+  --text-color-accent-soft: var(--coral-200);
+  --text-color-on-accent: var(--coral-ink);
+  --text-color-inverse: var(--neutral-950);
+  --text-color-success: var(--green-300);
+  --text-color-toast-icon: var(--coral-600);
+
+  /* ── Accent (any colour utility: bg-accent, ring-accent-ring, …) ── */
+  --color-accent: var(--coral-500);
+  --color-accent-hover: var(--coral-400);
+  --color-accent-subtle: var(--coral-alpha-14);
+  --color-accent-tint: var(--coral-alpha-10);
+  --color-accent-wash: var(--coral-alpha-08);
+  --color-accent-faint: var(--coral-alpha-05);
+  --color-accent-busy: var(--coral-alpha-55);
+  --color-accent-ring: var(--coral-alpha-35);
+  --color-focus: var(--coral-alpha-50);
+
+  /* ── Controls ── */
+  --color-track-off: var(--white-alpha-18);
+  --color-track-on: var(--coral-500);
+  --color-knob: var(--white);
+  --color-progress-track: var(--white-alpha-10);
+  --color-volume-track: var(--white-alpha-12);
+
+  /* ── Avatars ── */
+  --color-avatar-green: var(--green-300);
+  --color-avatar-yellow: var(--yellow-300);
+  --color-avatar-blue: var(--blue-300);
+  --color-avatar-purple: var(--purple-300);
+
+  /*
+   * ── Type scale ──
+   * text-<name> sets size, line-height, letter-spacing and weight.
+   * Display / heading / logo styles also need `font-display`;
+   * everything else uses the body font (Manrope) by default.
+   */
+
+  /* Display (Bricolage Grotesque 800) */
+  --text-display-collection: 100px;
+  --text-display-collection--line-height: 0.9;
+  --text-display-collection--letter-spacing: -0.05em;
+  --text-display-collection--font-weight: 800;
+  --text-display-hero: 96px;
+  --text-display-hero--line-height: 0.85;
+  --text-display-hero--letter-spacing: -0.05em;
+  --text-display-hero--font-weight: 800;
+  --text-display-artist: 88px;
+  --text-display-artist--line-height: 0.85;
+  --text-display-artist--letter-spacing: -0.05em;
+  --text-display-artist--font-weight: 800;
+  --text-display-avatar-lg: 80px;
+  --text-display-avatar-lg--line-height: 1;
+  --text-display-avatar-lg--font-weight: 800;
+  --text-display-marketing: 72px;
+  --text-display-marketing--line-height: 0.9;
+  --text-display-marketing--letter-spacing: -0.05em;
+  --text-display-marketing--font-weight: 800;
+  --text-display-collection-long: 64px;
+  --text-display-collection-long--line-height: 0.9;
+  --text-display-collection-long--letter-spacing: -0.05em;
+  --text-display-collection-long--font-weight: 800;
+  --text-display-avatar: 56px;
+  --text-display-avatar--line-height: 1;
+  --text-display-avatar--font-weight: 800;
+
+  /* Headings (Bricolage Grotesque 800) */
+  --text-h1: 44px;
+  --text-h1--line-height: 1.2;
+  --text-h1--letter-spacing: -0.04em;
+  --text-h1--font-weight: 800;
+  --text-h2: 36px;
+  --text-h2--line-height: 1.2;
+  --text-h2--letter-spacing: -0.04em;
+  --text-h2--font-weight: 800;
+  --text-h3: 34px;
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.035em;
+  --text-h3--font-weight: 800;
+  --text-h4: 28px;
+  --text-h4--line-height: 1.05;
+  --text-h4--letter-spacing: -0.035em;
+  --text-h4--font-weight: 800;
+  --text-h5: 26px;
+  --text-h5--line-height: 1.2;
+  --text-h5--letter-spacing: -0.03em;
+  --text-h5--font-weight: 800;
+  --text-section: 24px;
+  --text-section--line-height: 1.2;
+  --text-section--letter-spacing: -0.03em;
+  --text-section--font-weight: 800;
+
+  /* Brand (Bricolage Grotesque 800) */
+  --text-logo-lg: 28px;
+  --text-logo-lg--line-height: 1.2;
+  --text-logo-lg--letter-spacing: -0.035em;
+  --text-logo-lg--font-weight: 800;
+  --text-logo: 24px;
+  --text-logo--line-height: 1.2;
+  --text-logo--letter-spacing: -0.035em;
+  --text-logo--font-weight: 800;
+  --text-logo-sm: 22px;
+  --text-logo-sm--line-height: 1.2;
+  --text-logo-sm--letter-spacing: -0.035em;
+  --text-logo-sm--font-weight: 800;
+
+  /* Body (Manrope) */
+  --text-title: 17px;
+  --text-title--line-height: 1.4;
+  --text-title--font-weight: 800;
+  --text-body-strong: 15px;
+  --text-body-strong--line-height: 1.4;
+  --text-body-strong--font-weight: 700;
+  --text-body-long: 15px;
+  --text-body-long--line-height: 1.6;
+  --text-body-long--font-weight: 400;
+  --text-body: 14px;
+  --text-body--line-height: 1.4;
+  --text-body--font-weight: 400;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 1.55;
+  --text-body-sm--font-weight: 400;
+  --text-tabular: 13.5px;
+  --text-tabular--line-height: 1.4;
+  --text-tabular--font-weight: 400;
+  --text-caption-lg: 12.5px;
+  --text-caption-lg--line-height: 1.4;
+  --text-caption-lg--font-weight: 400;
+  --text-caption: 12px;
+  --text-caption--line-height: 1.4;
+  --text-caption--font-weight: 400;
+
+  /* Labels & buttons (Manrope) */
+  --text-button-lg: 15px;
+  --text-button-lg--line-height: 1.4;
+  --text-button-lg--font-weight: 800;
+  --text-button: 14px;
+  --text-button--line-height: 1.4;
+  --text-button--font-weight: 800;
+  --text-button-sm: 13px;
+  --text-button-sm--line-height: 1.4;
+  --text-button-sm--font-weight: 800;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 1.4;
+  --text-label-lg--font-weight: 700;
+  --text-menu: 13.5px;
+  --text-menu--line-height: 1.4;
+  --text-menu--font-weight: 600;
+  --text-label: 13px;
+  --text-label--line-height: 1.4;
+  --text-label--font-weight: 700;
+  --text-label-sm: 12.5px;
+  --text-label-sm--line-height: 1.4;
+  --text-label-sm--font-weight: 700;
+  --text-label-xs: 12px;
+  --text-label-xs--line-height: 1.4;
+  --text-label-xs--font-weight: 700;
+  --text-label-xs-semi: 12px;
+  --text-label-xs-semi--line-height: 1.4;
+  --text-label-xs-semi--font-weight: 600;
+
+  /* Overlines & tags (Manrope, usually uppercase) */
+  --text-overline: 11.5px;
+  --text-overline--line-height: 1.4;
+  --text-overline--letter-spacing: 0.12em;
+  --text-overline--font-weight: 700;
+  --text-overline-table: 11.5px;
+  --text-overline-table--line-height: 1.4;
+  --text-overline-table--letter-spacing: 0.08em;
+  --text-overline-table--font-weight: 700;
+  --text-tag: 11px;
+  --text-tag--line-height: 1.4;
+  --text-tag--letter-spacing: 0.1em;
+  --text-tag--font-weight: 700;
+  --text-tag-sm: 10px;
+  --text-tag-sm--line-height: 1.4;
+  --text-tag-sm--letter-spacing: 0.08em;
+  --text-tag-sm--font-weight: 700;
+
+  /* Icons */
+  --text-icon: 22px;
+  --text-icon--line-height: 1;
+
+  /*
+   * ── Radius ──
+   * Overrides Tailwind's default scale with the Figma values.
+   */
+  --radius-xs: 5px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 9px;
+  --radius-xl: 10px;
+  --radius-2xl: 11px;
+  --radius-3xl: 12px;
+  --radius-4xl: 14px;
+  --radius-5xl: 16px;
+  --radius-6xl: 18px;
+  --radius-7xl: 22px;
+  --radius-8xl: 24px;
+
+  /*
+   * ── Spacing ──
+   * Figma's space/* scale (0, 2, 3, 4, 6 … 72px) maps onto Tailwind's default
+   * 4px step: space/14 → p-3.5, space/18 → p-4.5, space/72 → p-18.
+   */
+
+  /* ── Shadows ── */
+  --shadow-artwork: 0 20px 50px rgb(0 0 0 / 0.5);
+  --shadow-now-playing: 0 24px 60px rgb(0 0 0 / 0.5);
+  --shadow-modal: 0 30px 80px rgb(0 0 0 / 0.55);
+  --shadow-menu: 0 20px 50px rgb(0 0 0 / 0.55);
+  --shadow-toast: 0 16px 40px rgb(0 0 0 / 0.4);
+  --shadow-avatar: 0 12px 30px rgb(0 0 0 / 0.4);
+  --shadow-profile: 0 20px 50px rgb(0 0 0 / 0.45);
+  --shadow-popover: 0 16px 40px rgb(0 0 0 / 0.5);
+  --shadow-app-frame: 0 20px 60px rgb(0 0 0 / 0.5);
+
+  /* ── Blur ── */
+  --blur-backdrop: 12px;
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+@layer base {
+  html,
+  body,
+  #app {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--background-color-app);
+    color: var(--text-color-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Material Symbols (outline) / Material Icons Round (filled) */
+@utility icon {
+  font-family: var(--font-icon);
+  font-size: var(--text-icon);
+  line-height: 1;
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+  font-weight: normal;
+  font-style: normal;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  direction: ltr;
+  -webkit-font-feature-settings: "liga";
+  font-feature-settings: "liga";
+  user-select: none;
+}
+
+@utility icon-filled {
+  font-family: var(--font-icon-filled);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--white-alpha-10);
+  border-radius: 9999px;
+}
