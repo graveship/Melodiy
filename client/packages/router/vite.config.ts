@@ -1,22 +1,9 @@
-import * as path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
-import dts from 'vite-plugin-dts';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 export default defineConfig({
-  plugins: [
-    dts({
-      entryRoot: 'src',
-      tsconfigPath: path.join(__dirname, 'tsconfig.json')
-    }),
-    react(),
-    tanstackRouter()
-  ],
+  plugins: [react(), tanstackRouter()],
   build: {
     outDir: './dist',
     emptyOutDir: true,
