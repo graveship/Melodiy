@@ -8,7 +8,9 @@
     "typecheck": "turbo typecheck",
     "check": "biome check .",
     "check:fix": "biome check --write .",
-    "clean": "turbo clean"
+    "clean": "turbo clean",
+    "storybook": "pnpm --filter @melodiy/storybook dev",
+    "build-storybook": "turbo build --filter=@melodiy/storybook"
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",
@@ -19,12 +21,6 @@
   "engines": {
     "node": ">=20.0.0",
     "pnpm": ">=12.0.0"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild",
-      "lightningcss"
-    ]
   },
   "packageManager": "pnpm@12.26.0"
 }

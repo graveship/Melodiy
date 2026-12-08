@@ -11,10 +11,11 @@
  * --border-color-strong → border-strong. --color-* tokens work everywhere.
  * 
  * The Figma File has been updated to use the same variables below to make it easier to match variables between components.
+ *
+ * Usage: apps import "@melodiy/tokens" (index.css), which loads fonts.css, then "tailwindcss",
+ * then this file. Each app entry then adds a @source for every package whose class names it
+ * renders (see apps/web/src/styles.css).
  */
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Manrope:wght@400..800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&family=Material+Icons+Round&display=swap");
-@import "tailwindcss";
-@source "./";
 
 /* ───────────────────────── Primitives ───────────────────────── */
 :root {

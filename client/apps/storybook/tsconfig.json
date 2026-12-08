@@ -1,0 +1,8 @@
+{
+  "extends": "../../packages/config/tsconfig.react.json",
+  "include": [".storybook/**/*"],
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node", "vite/client"]
+  }
+}

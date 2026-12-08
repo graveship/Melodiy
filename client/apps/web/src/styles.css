@@ -1,2 +1,4 @@
-@import "@melodiy/ui/styles.css";
+@import "@melodiy/tokens";
+@source "../../../packages/ui/src";
+@source "../../../packages/player/src";
 @source "./";
