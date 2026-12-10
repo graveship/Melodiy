@@ -116,6 +116,7 @@
   --background-color-surface-selected: var(--white-alpha-12);
   --background-color-surface-emphasis: var(--white-alpha-14);
   --background-color-surface-inverse: var(--white);
+  --background-color-surface-error: var(--coral-alpha-05);
 
   /* ── Overlays (bg-overlay-*) ── */
   --background-color-overlay-scrim: var(--scrim-66);
@@ -135,6 +136,7 @@
   --border-color-accent: var(--coral-alpha-35);
   --border-color-accent-strong: var(--coral-alpha-45);
   --border-color-following: var(--coral-alpha-60);
+  --border-color-error: var(--coral-500);
 
   /* ── Text (text-*) ── */
   --text-color-primary: var(--white);
@@ -154,6 +156,7 @@
   --text-color-on-accent: var(--coral-ink);
   --text-color-inverse: var(--neutral-950);
   --text-color-success: var(--green-300);
+  --text-color-error: var(--coral-300);
   --text-color-toast-icon: var(--coral-600);
 
   /* ── Accent (any colour utility: bg-accent, ring-accent-ring, …) ── */

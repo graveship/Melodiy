@@ -1,4 +1,5 @@
 import preview from '@melodiy/storybook-preview/preview';
+import { useState } from 'react';
 import { expect, fn } from 'storybook/test';
 import { TextField } from './TextField';
 
@@ -56,6 +57,42 @@ export const Disabled = meta.story({
   play: async ({ args, canvas }) => {
     await expect(canvas.getByLabelText('Username')).toBeDisabled();
     await expect(args.onValueChange).not.toHaveBeenCalled();
+  }
+});
+
+export const ErrorState = meta.story({
+  name: 'Error',
+  args: { error: 'Incorrect username or password.' },
+  play: async ({ canvas }) => {
+    const input = canvas.getByLabelText('Username');
+    await expect(input).toHaveAttribute('aria-invalid', 'true');
+    await expect(input).toHaveAccessibleDescription('Incorrect username or password.');
+  }
+});
+
+export const MediumError = meta.story({
+  args: { size: 'medium', error: 'Incorrect username or password.' }
+});
+
+/** Sibling fields share one message: only the last shows it, the others are just `invalid`. */
+export const SharedError = meta.story({
+  render: (args) => (
+    <div className="flex flex-col gap-4">
+      <TextField {...args} label="Username" invalid />
+      <TextField
+        {...args}
+        label="Password"
+        type="password"
+        defaultValue="hunter22"
+        error="Incorrect username or password."
+      />
+    </div>
+  ),
+  argTypes: { label: { control: false }, error: { control: false } },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByLabelText('Username')).toHaveAttribute('aria-invalid', 'true');
+    await expect(canvas.getByLabelText('Password')).toHaveAttribute('aria-invalid', 'true');
+    await expect(canvas.getAllByText('Incorrect username or password.')).toHaveLength(1);
   }
 });
 
