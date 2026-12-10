@@ -33,5 +33,9 @@ export const Sizes = meta.story({
       </Button>
     </div>
   ),
-  args: { children: 'Play', variant: 'primary', size: 'large' }
+  args: { variant: 'primary' },
+  argTypes: {
+    size: { control: false },
+    children: { control: false }
+  }
 });
