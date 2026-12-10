@@ -1,0 +1,10 @@
+/*
+ * Base entry for apps: fonts, Tailwind and the Melodiy design tokens, in the order they must load.
+ * Import this once from an app's entry CSS, then add a @source for each package it renders:
+ *
+ *   @import "@melodiy/tokens";
+ *   @source "../../../packages/ui/src";
+ */
+@import "./fonts.css";
+@import "tailwindcss";
+@import "./theme.css";

@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@melodiy/router": "workspace:*",
+    "@melodiy/tokens": "workspace:*",
     "@melodiy/ui": "workspace:*",
     "@tanstack/react-router": "catalog:",
     "lucide-react": "catalog:",

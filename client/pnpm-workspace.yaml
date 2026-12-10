@@ -21,7 +21,7 @@ catalog:
   "@tanstack/react-router": "1.171.0"
   "@tanstack/react-router-devtools": "1.167.5"
   "@tanstack/router-plugin": "1.170.1"
-  
+
   # build
   vite: "8.4.1"
   "@vitejs/plugin-react": "6.3.1"
@@ -35,12 +35,19 @@ catalog:
   class-variance-authority: "0.7.1"
   lucide-react: "1.88.0"
   "@base-ui/react": "1.9.0"
-  
+
   # testing
   vitest: "5.1.2"
   "@testing-library/react": "16.3.3"
   "@testing-library/dom": "10.4.2"
   jsdom: "31.0.1"
+
+  # storybook
+  storybook: "11.0.3"
+  "@storybook/react-vite": "11.0.3"
+  "@storybook/addon-docs": "11.0.3"
+  "@storybook/addon-a11y": "11.0.3"
+  react-docgen: "8.0.4"
 
 permissions:
   "@tanstack/devtools-vite":
@@ -53,3 +60,7 @@ permissions:
 skills:
   dirs:
     - .claude/skills
+
+allowBuilds:
+  esbuild: true
+  lightningcss: true

@@ -24,9 +24,11 @@
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",
+    "@melodiy/storybook-preview": "workspace:*",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
+    "storybook": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
     "vitest": "catalog:"

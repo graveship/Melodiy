@@ -4,7 +4,7 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**", ".vite/**", "build/**"]
+      "outputs": ["dist/**", ".vite/**", "build/**", "storybook-static/**"]
     },
     "dev": {
       "cache": false,
