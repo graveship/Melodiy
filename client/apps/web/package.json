@@ -20,7 +20,6 @@
     "@melodiy/tokens": "workspace:*",
     "@melodiy/ui": "workspace:*",
     "@tanstack/react-router": "catalog:",
-    "lucide-react": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "tailwindcss": "catalog:"

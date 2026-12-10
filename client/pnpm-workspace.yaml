@@ -33,7 +33,7 @@ catalog:
   tailwind-merge: "3.7.3"
   clsx: "2.1.1"
   class-variance-authority: "0.7.1"
-  lucide-react: "1.88.0"
+  "@material-symbols-svg/react": "0.18.0"
   "@base-ui/react": "1.9.0"
 
   # testing

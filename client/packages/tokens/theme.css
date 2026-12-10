@@ -95,8 +95,6 @@
   /* ── Font families ── */
   --font-display: "Bricolage Grotesque", system-ui, sans-serif;
   --font-body: "Manrope", system-ui, sans-serif;
-  --font-icon: "Material Symbols Rounded";
-  --font-icon-filled: "Material Icons Round";
 
   /* ── Backgrounds (bg-*) ── */
   --background-color-canvas: var(--neutral-875);
@@ -330,10 +328,6 @@
   --text-tag-sm--letter-spacing: 0.08em;
   --text-tag-sm--font-weight: 700;
 
-  /* Icons */
-  --text-icon: 22px;
-  --text-icon--line-height: 1;
-
   /*
    * ── Radius ──
    * Overrides Tailwind's default scale with the Figma values.
@@ -389,31 +383,6 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-}
-
-/* Material Symbols (outline) / Material Icons Round (filled) */
-@utility icon {
-  font-family: var(--font-icon);
-  font-size: var(--text-icon);
-  line-height: 1;
-  font-variation-settings:
-    "FILL" 0,
-    "wght" 400,
-    "GRAD" 0,
-    "opsz" 24;
-  font-weight: normal;
-  font-style: normal;
-  letter-spacing: normal;
-  text-transform: none;
-  white-space: nowrap;
-  direction: ltr;
-  -webkit-font-feature-settings: "liga";
-  font-feature-settings: "liga";
-  user-select: none;
-}
-
-@utility icon-filled {
-  font-family: var(--font-icon-filled);
 }
 
 /* Custom scrollbar */

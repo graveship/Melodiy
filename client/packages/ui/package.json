@@ -17,6 +17,7 @@
     "@melodiy/router": "workspace:*",
     "class-variance-authority": "catalog:",
     "clsx": "catalog:",
+    "@material-symbols-svg/react": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "tailwind-merge": "catalog:",

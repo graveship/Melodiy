@@ -46,12 +46,11 @@ const twMerge = extendTailwindMerge({
         'label-sm',
         'label-xs',
         'label-xs-semi',
-        // Overlines, tags, icons
+        // Overlines, tags
         'overline',
         'overline-table',
         'tag',
-        'tag-sm',
-        'icon'
+        'tag-sm'
       ],
       shadow: [
         'artwork',
