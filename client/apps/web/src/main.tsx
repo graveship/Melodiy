@@ -2,6 +2,8 @@ import { Outlet, type RouterIds, router } from '@melodiy/router';
 import { Homepage } from '@melodiy/ui';
 import { RouterProvider } from '@tanstack/react-router';
 import ReactDOM from 'react-dom/client';
+import { AppLayout } from './layouts/AppLayout';
+import { AuthLayout } from './layouts/AuthLayout';
 import { LoginPage } from './pages/LoginPage';
 import { RootComponent } from './rootComponent';
 
@@ -9,8 +11,15 @@ import { RootComponent } from './rootComponent';
 // individually, and enforce here to use react lazy components via typings
 // so that you have code splitting
 const routerMap = {
-  '/': Homepage,
-  '/login': LoginPage,
+  // App
+  '/_app': AppLayout,
+  '/_app/': Homepage,
+
+  // Auth
+  '/_auth': AuthLayout,
+  '/_auth/login': LoginPage,
+
+  // Root
   __root__: RootComponent
 } as const satisfies Record<RouterIds, (() => React.ReactElement) | null>;
 
@@ -29,8 +38,10 @@ Object.entries(routerMap).forEach(([path, component]) => {
 
 // And you can do the same logic with custom error pages, and any other properties
 const errorComponentMap = {
-  '/': null,
-  '/login': null,
+  '/_app': null,
+  '/_app/': null,
+  '/_auth': null,
+  '/_auth/login': null,
   __root__: null
 } as const satisfies Record<RouterIds, React.ComponentType<unknown> | null>;
 
