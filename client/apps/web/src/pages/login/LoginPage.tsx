@@ -1,11 +1,12 @@
 import { Dns } from '@material-symbols-svg/react/rounded';
 import { Logo } from '@melodiy/ui';
+import { LoginCollage } from './LoginCollage';
 import { LoginForm } from './LoginForm';
 
 function LoginPage() {
   return (
     <div className="flex min-h-dvh">
-      <div className="hidden flex-1 lg:block">{/* TODO: Left Image Side */}</div>
+      <LoginCollage className="hidden flex-1 lg:block" />
       <div className="flex w-full flex-col items-center justify-center px-18 lg:items-start lg:w-[36%] lg:min-w-110 lg:max-w-150">
         <div className="flex w-full max-w-94 flex-col gap-y-5.5">
           <Logo size="large" />
