@@ -4,7 +4,8 @@ import { RouterProvider } from '@tanstack/react-router';
 import ReactDOM from 'react-dom/client';
 import { AppLayout } from './layouts/AppLayout';
 import { AuthLayout } from './layouts/AuthLayout';
-import { LoginPage } from './pages/LoginPage';
+import { LoginPage } from './pages/login/LoginPage';
+import { RegisterPage } from './pages/register/RegisterPage';
 import { RootComponent } from './rootComponent';
 
 // Not lazy loaded for simplicity, but you could expose from your library component
@@ -18,6 +19,7 @@ const routerMap = {
   // Auth
   '/_auth': AuthLayout,
   '/_auth/login': LoginPage,
+  '/_auth/register': RegisterPage,
 
   // Root
   __root__: RootComponent
@@ -42,6 +44,7 @@ const errorComponentMap = {
   '/_app/': null,
   '/_auth': null,
   '/_auth/login': null,
+  '/_auth/register': null,
   __root__: null
 } as const satisfies Record<RouterIds, React.ComponentType<unknown> | null>;
 

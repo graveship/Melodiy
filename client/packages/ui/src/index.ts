@@ -1,3 +1,4 @@
+export * from './components/brand/Logo';
 export * from './components/homepage';
 export * from './components/inputs/Button';
 export * from './components/inputs/Input';

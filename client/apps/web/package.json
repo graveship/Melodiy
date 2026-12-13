@@ -16,6 +16,7 @@
     "check": "biome check"
   },
   "dependencies": {
+    "@material-symbols-svg/react": "catalog:",
     "@melodiy/router": "workspace:*",
     "@melodiy/tokens": "workspace:*",
     "@melodiy/ui": "workspace:*",
