@@ -10,6 +10,10 @@ Dependencies only point down this list. Never import "upwards", or Turborepo sto
 
 Components only use Tailwind class names; they never import the tokens CSS. Each app's entry CSS imports `@melodiy/tokens` (fonts, Tailwind and the theme, in the right order) and adds a `@source` for every package it renders (see `apps/web/src/styles.css`). A new package with components needs a `@source` line in `apps/web/src/styles.css`; Storybook's entry CSS already scans all of `packages/`.
 
+## Imports
+
+Import from the same folder or a subfolder with a relative path and no extension: `./LoginForm`. Reach anything else through the package's `#/` alias (its `imports` in `package.json`), with the file extension, which `#/` imports require: `#/layouts/auth/AuthHeader.tsx`. Never write `../`; Biome rejects it.
+
 ## Storybook
 
 Storybook runs from `apps/storybook`; stories sit next to their components in `packages/*/src` (for example `packages/ui/src/components/inputs/Button.stories.tsx`).
