@@ -3,7 +3,7 @@ import { Homepage } from '@melodiy/ui';
 import { RouterProvider } from '@tanstack/react-router';
 import ReactDOM from 'react-dom/client';
 import { AppLayout } from './layouts/AppLayout';
-import { AuthLayout } from './layouts/AuthLayout';
+import { AuthLayout } from './layouts/auth/AuthLayout';
 import { LoginPage } from './pages/login/LoginPage';
 import { RegisterPage } from './pages/register/RegisterPage';
 import { RootComponent } from './rootComponent';

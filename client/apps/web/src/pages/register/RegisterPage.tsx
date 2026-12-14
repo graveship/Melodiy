@@ -1,5 +1,13 @@
+import { AuthHeader } from '#/layouts/auth/AuthHeader.tsx';
+import { RegisterForm } from './RegisterForm';
+
 function RegisterPage() {
-  return <div>RegisterPage</div>;
+  return (
+    <>
+      <AuthHeader title="Create account" />
+      <RegisterForm />
+    </>
+  );
 }
 
 export { RegisterPage };

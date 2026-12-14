@@ -12,8 +12,8 @@ const artworks = Array.from(
 // TODO: Read from the admin panel setting once the API serves it.
 const ARTWORK_ORDER: ArtworkOrder = 'random';
 
-function LoginCollage({ className }: { className?: string }) {
+function AuthCollage({ className }: { className?: string }) {
   return <ArtworkCollage artworks={artworks} className={className} order={ARTWORK_ORDER} />;
 }
 
-export { LoginCollage };
+export { AuthCollage };
