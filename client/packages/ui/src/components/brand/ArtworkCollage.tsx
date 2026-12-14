@@ -15,10 +15,12 @@ type ArtworkCollageProps = Omit<ComponentProps<'div'>, 'children'> & {
 
 // The Figma frame (920×900) shows a 5×4 block of artwork. The extra rows and columns
 // repeat that block so the tilted grid still covers the panel on wide or tall screens.
-// Keep COLUMNS in step with `grid-cols-[repeat(8,…)]` below.
+// The grid is a fixed size, sized for the largest panel we support: 1960×1600, the
+// collage on a 2560×1600 screen. Smaller panels crop it and show fewer covers.
+// Keep COLUMNS in step with `grid-cols-[repeat(10,…)]` below.
 const PATTERN_COLUMNS = 5;
-const COLUMNS = 8;
-const ROWS = 7;
+const COLUMNS = 10;
+const ROWS = 12;
 
 /** Fisher–Yates shuffle into a new array. */
 function shuffle<T>(items: readonly T[]): T[] {
@@ -62,7 +64,7 @@ function ArtworkCollage({
     <div className={cn('relative isolate overflow-hidden bg-app', className)} {...props}>
       <div
         aria-hidden
-        className="absolute -top-[99px] -left-[78px] grid w-max -rotate-6 grid-cols-[repeat(8,206px)] gap-3 opacity-55"
+        className="absolute -top-[99px] -left-[78px] grid w-max -rotate-6 grid-cols-[repeat(10,206px)] gap-3 opacity-55"
       >
         {tiles.map((src, i) => (
           <img
