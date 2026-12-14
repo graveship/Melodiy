@@ -19,6 +19,7 @@ export {
   Link,
   Outlet,
   RouterProvider,
+  useLocation,
   useRouteContext,
   useRouter
 } from '@tanstack/react-router';
