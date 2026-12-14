@@ -8,6 +8,9 @@
   "exports": {
     ".": "./src/index.ts"
   },
+  "imports": {
+    "#/*": "./src/*"
+  },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "lint": "biome lint ."

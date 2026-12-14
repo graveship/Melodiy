@@ -383,6 +383,8 @@
     background-color: var(--background-color-app);
     color: var(--text-color-primary);
     font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }

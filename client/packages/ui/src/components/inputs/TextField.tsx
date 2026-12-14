@@ -2,7 +2,7 @@ import { Field } from '@base-ui/react/field';
 import { ErrorFill } from '@material-symbols-svg/react/rounded';
 import { cva } from 'class-variance-authority';
 import type { ReactNode } from 'react';
-import { cn } from '@/lib/utils';
+import { cn } from '#/lib/utils.ts';
 import { Input, type InputProps } from './Input';
 
 const labelVariants = cva('text-primary', {

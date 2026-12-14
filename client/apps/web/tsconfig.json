@@ -2,10 +2,7 @@
   "extends": "../../packages/config/tsconfig.react.json",
   "include": ["**/*.ts", "**/*.tsx"],
   "compilerOptions": {
-    "paths": {
-      "#/*": ["./src/*"],
-      "@/*": ["./src/*"]
-    },
+    "types": ["vite/client"],
     "allowImportingTsExtensions": true,
     "noEmit": true,
     "noUncheckedSideEffectImports": true

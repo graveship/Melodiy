@@ -351,6 +351,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@material-symbols-svg/react':
+        specifier: 'catalog:'
+        version: 0.18.0(react@19.3.1)
       '@melodiy/router':
         specifier: workspace:*
         version: link:../../packages/router
