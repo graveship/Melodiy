@@ -15,6 +15,7 @@ export type { ErrorComponentProps } from '@tanstack/react-router';
 export {
   ErrorComponent,
   getRouteApi,
+  HeadContent,
   Link,
   Outlet,
   RouterProvider,
