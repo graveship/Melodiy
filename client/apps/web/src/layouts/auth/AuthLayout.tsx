@@ -3,7 +3,7 @@ import { Logo } from '@melodiy/ui';
 import { AuthCollage } from './AuthCollage';
 
 export function AuthLayout() {
-  // Lets use reshuffle the collage between sign in and sign up pages
+  // Reshuffles the collage between sign in and sign up navigation
   const pathname = useLocation({ select: (location) => location.pathname });
 
   // TODO: Check Auth hook if user already logged in
