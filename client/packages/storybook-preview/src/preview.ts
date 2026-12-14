@@ -1,3 +1,5 @@
+// Brings Vite's types (the './styles.css' import) into every package whose stories import this file
+/// <reference types="vite/client" />
 /*
  * Shared Storybook preview (CSF Factories).
  *
