@@ -41,13 +41,15 @@ export const Default = meta.story({
   }
 });
 
-/** While the form submits, the button is disabled and shows a spinner. */
+/** While the form submits, the button shows its loading state and keeps focus. */
 export const Submitting = meta.story({
   render: (args) => <SubmitForm {...args} onSubmit={() => new Promise(() => {})} />,
   play: async ({ canvas, userEvent }) => {
     const button = canvas.getByRole('button', { name: 'Sign in' });
     await userEvent.click(button);
-    await expect(button).toBeDisabled();
+    await expect(button).toHaveAttribute('aria-busy', 'true');
+    await expect(button).toHaveAttribute('aria-disabled', 'true');
+    await expect(button).toHaveFocus();
   }
 });
 
