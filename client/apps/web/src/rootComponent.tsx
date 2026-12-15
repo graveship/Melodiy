@@ -1,5 +1,7 @@
 import { HeadContent, Outlet } from '@melodiy/router';
-import { TanStackRouterDevtools } from '@tanstack/react-router-devtools';
+import { TanStackDevtools } from '@tanstack/react-devtools';
+import { formDevtoolsPlugin } from '@tanstack/react-form-devtools';
+import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
 import './styles.css';
 
 export function RootComponent() {
@@ -7,7 +9,12 @@ export function RootComponent() {
     <>
       <HeadContent />
       <Outlet />
-      <TanStackRouterDevtools position="bottom-right" />
+      <TanStackDevtools
+        plugins={[
+          { name: 'TanStack Router', render: <TanStackRouterDevtoolsPanel /> },
+          formDevtoolsPlugin()
+        ]}
+      />
     </>
   );
 }
