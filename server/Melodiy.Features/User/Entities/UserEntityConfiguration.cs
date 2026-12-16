@@ -23,5 +23,8 @@ public class UserEntityConfiguration : IEntityTypeConfiguration<UserEntity>
                .WithOne(rt => rt.User)
                .HasForeignKey(rt => rt.UserId)
                .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Property(u => u.Username)
+               .UseCollation("ai_ci");
     }
 }

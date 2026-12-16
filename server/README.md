@@ -1,3 +1,6 @@
+
+You need to set the ConnectionString as a secret locally as It currently gets passed in by Aspire.
+`"ConnectionStrings:melodiydb": "Host=localhost;Port=5432;Database=melodiydb;Username=postgres;Password=postgres"`
 +```bash
 +dotnet ef --project ./Melodiy.Features migrations add auth_tables --startup-project ./Melodiy.Web -o Common/Data/Migrations
 +```

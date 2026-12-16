@@ -17,6 +17,7 @@ namespace Melodiy.Features.Common.Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
+                .HasAnnotation("Npgsql:CollationDefinition:ai_ci", "und-u-ks-level1,und-u-ks-level1,icu,False")
                 .HasAnnotation("ProductVersion", "10.0.7")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
@@ -106,7 +107,8 @@ namespace Melodiy.Features.Common.Data.Migrations
                     b.Property<string>("Username")
                         .IsRequired()
                         .HasMaxLength(30)
-                        .HasColumnType("character varying(30)");
+                        .HasColumnType("character varying(30)")
+                        .UseCollation("ai_ci");
 
                     b.HasKey("Id");
 

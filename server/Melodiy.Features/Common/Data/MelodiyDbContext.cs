@@ -18,6 +18,9 @@ public class MelodiyDbContext(DbContextOptions<MelodiyDbContext> options) : DbCo
     {
         base.OnModelCreating(modelBuilder);
 
+        // Creates Case-Insensitive Collation
+        modelBuilder.HasCollation("ai_ci", locale: "und-u-ks-level1", provider: "icu", deterministic: false);
+
         // Auto-discover entity configurations from assembly
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(MelodiyDbContext).Assembly);
     }
