@@ -2,7 +2,7 @@ import { Link } from '@melodiy/router';
 import { useAppForm } from '@melodiy/ui';
 import z from 'zod';
 
-const loginSchema = z.object({
+const schema = z.object({
   username: z
     .string()
     .min(3, 'Usernames need at least 3 characters.')
@@ -16,7 +16,7 @@ function LoginForm() {
   const { AppField, AppForm, Subscribe, SubmitButton, handleSubmit } = useAppForm({
     defaultValues: { username: '', password: '' },
     validators: {
-      onChange: loginSchema,
+      onChange: schema,
       // TODO: Mock until the API is hooked up: `bob` fails to sign in.
       onSubmitAsync: async ({ value }) => {
         await new Promise((resolve) => setTimeout(resolve, 2000)); // TODO: Simulate loading
