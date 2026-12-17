@@ -21,9 +21,10 @@ function errorMessage(error: unknown) {
  * Its own validation error shows once the field has been blurred or the form submitted.
  * `invalid` and `error` mark it from outside, e.g. a form-level error; its own error wins.
  */
-function FormTextField({ invalid, error, ...props }: FormTextFieldProps) {
+function FormTextField({ invalid, error, disabled, ...props }: FormTextFieldProps) {
   const field = useFieldContext<string>();
   const submissionAttempts = useSelector(field.form.store, (state) => state.submissionAttempts);
+  const isSubmitting = useSelector(field.form.store, (state) => state.isSubmitting);
 
   const { errors, isBlurred, isValid } = field.state.meta;
   const showOwnError = !isValid && (isBlurred || submissionAttempts > 0);
@@ -41,6 +42,7 @@ function FormTextField({ invalid, error, ...props }: FormTextFieldProps) {
       }}
       invalid={showOwnError || invalid}
       error={ownError ?? error}
+      disabled={disabled || isSubmitting}
     />
   );
 }
