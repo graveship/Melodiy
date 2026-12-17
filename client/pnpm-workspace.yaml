@@ -21,6 +21,8 @@ catalog:
   "@tanstack/react-router": "1.171.0"
   "@tanstack/react-router-devtools": "1.167.5"
   "@tanstack/router-plugin": "1.170.1"
+  "@tanstack/react-form": "1.33.6"
+  "@tanstack/react-form-devtools": "0.2.35"
 
   # build
   vite: "8.4.1"
@@ -48,6 +50,9 @@ catalog:
   "@storybook/addon-docs": "11.0.3"
   "@storybook/addon-a11y": "11.0.3"
   react-docgen: "8.0.4"
+
+  # validation
+  zod: "4.6.7"
 
 permissions:
   "@tanstack/devtools-vite":

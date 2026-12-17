@@ -106,6 +106,28 @@ export const Disabled = meta.story({
   }
 });
 
+/** A spinner replaces the leading icon; clicks are blocked, but the button keeps focus. */
+export const Loading = meta.story({
+  args: { loading: true, size: 'large', leadingIcon: <Upload />, children: 'Button' },
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole('button', { name: 'Button' });
+    await expect(button).toHaveAttribute('aria-busy', 'true');
+    await expect(button).toHaveAttribute('aria-disabled', 'true');
+  }
+});
+
+export const LoadingVariants = meta.story({
+  render: (args) => (
+    <div className="flex items-center gap-3">
+      {variants.map((variant) => (
+        <Button {...args} key={variant} variant={variant} />
+      ))}
+    </div>
+  ),
+  args: { loading: true, size: 'large', children: 'Button' },
+  argTypes: { variant: { control: false } }
+});
+
 export const Sizes = meta.story({
   render: (args) => (
     <div className="flex items-center gap-3">

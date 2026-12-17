@@ -1,4 +1,5 @@
 import { Button as ButtonPrimitive } from '@base-ui/react/button';
+import { ProgressActivity } from '@material-symbols-svg/react/rounded';
 import { cva, type VariantProps } from 'class-variance-authority';
 import type { ReactNode } from 'react';
 import { cn } from '#/lib/utils.ts';
@@ -19,9 +20,15 @@ const buttonVariants = cva(
         small: 'h-9 px-4 rounded-full text-button-sm [&_svg]:size-4.5',
         medium: 'h-11 px-5.5 rounded-full text-button',
         large: 'h-11.5 px-6 rounded-3xl text-button'
+      },
+      // Loading is disabled, but keeps full contrast and an 18px spinner.
+      loading: {
+        true: 'data-disabled:opacity-100 [&_svg]:size-4.5',
+        false: ''
       }
     },
     compoundVariants: [
+      { variant: 'primary', loading: true, className: 'bg-accent-busy' },
       // Small secondary styles use the lighter Label/Strong 13 text style.
       {
         size: 'small',
@@ -37,9 +44,14 @@ const buttonVariants = cva(
 );
 
 type ButtonProps = ButtonPrimitive.Props &
-  VariantProps<typeof buttonVariants> & {
+  Omit<VariantProps<typeof buttonVariants>, 'loading'> & {
     leadingIcon?: ReactNode;
     trailingIcon?: ReactNode;
+    /**
+     * Shows a spinning icon in place of `leadingIcon` and blocks clicks while an action runs.
+     * The button keeps its focus, so a submit button doesn't lose it mid-submit.
+     */
+    loading?: boolean;
   };
 
 function Button({
@@ -48,16 +60,22 @@ function Button({
   size,
   leadingIcon,
   trailingIcon,
+  loading = false,
+  disabled,
+  focusableWhenDisabled,
   children,
   ...props
 }: ButtonProps) {
   return (
     <ButtonPrimitive
       data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={cn(buttonVariants({ variant, size, loading, className }))}
+      disabled={disabled || loading}
+      focusableWhenDisabled={focusableWhenDisabled ?? loading}
+      aria-busy={loading || undefined}
       {...props}
     >
-      {leadingIcon}
+      {loading ? <ProgressActivity className="animate-spin" /> : leadingIcon}
       {children}
       {trailingIcon}
     </ButtonPrimitive>
