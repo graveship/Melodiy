@@ -12,7 +12,7 @@ public sealed class RegisterRequestValidator : AbstractValidator<RegisterRequest
     {
         RuleFor(x => x.Username)
             .ApplyUsernameRules()
-            .Matches("^[a-zA-Z0-9]+$").WithMessage("Username can only contain letters and numbers.");
+            .Matches(@"^[a-zA-Z0-9]+\z").WithMessage("Username can only contain letters and numbers.");
 
         // I'm lazy 
         if (!env.IsDevelopment())
