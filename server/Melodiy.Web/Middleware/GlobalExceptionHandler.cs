@@ -24,6 +24,8 @@ public class GlobalExceptionHandler(
             Status = exceptionDetails.StatusCode
         };
 
+        httpContext.Response.StatusCode = exceptionDetails.StatusCode;
+
         return await problemDetailsService.TryWriteAsync(new ProblemDetailsContext
         {
             HttpContext = httpContext,

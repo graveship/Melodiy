@@ -14,3 +14,6 @@ todos.json
 .turbo/
 *storybook.log
 storybook-static
+
+
+packages/api-client/src/generated/

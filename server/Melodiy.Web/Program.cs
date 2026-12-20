@@ -13,6 +13,15 @@ using SharpGrip.FluentValidation.AutoValidation.Mvc.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Required for open-api spec generation add mocked required secrets to keep the build working.
+if (OpenApiDocumentGeneration.IsRunning)
+{
+    builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
+    {
+        ["Authentication:Secret"] = new string('x', 32)
+    });
+}
+
 builder.AddServiceDefaults();
 
 // Force validation using FluentValidation

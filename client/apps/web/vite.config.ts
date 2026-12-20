@@ -7,6 +7,16 @@ const config = defineConfig({
   resolve: {
     tsconfigPaths: true
   },
+
+  // Used for local development targets the https web endpoint
+  server: {
+    proxy: {
+      '/api': {
+        target: 'https://localhost:7266',
+        secure: false // Local certs are a headache to get them trusted
+      }
+    }
+  },
   plugins: [devtools(), tailwindcss(), viteReact()]
 });
 

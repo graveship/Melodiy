@@ -1,0 +1,74 @@
+import { QueryClient, queryOptions } from '@tanstack/react-query';
+import axios, { type AxiosError, type AxiosRequestConfig, isAxiosError } from 'axios';
+import type { AuthenticationResponse } from '#/generated/model/index.ts';
+
+export const queryClient = new QueryClient();
+
+// Relative URLs: the API is always same-origin (wwwroot in production, the Vite proxy in dev).
+const axiosInstance = axios.create({ withCredentials: true });
+
+/**
+ * Stores the signed-in users access token in memory or set to null when no authentication is present.
+ * On first page load we generate a new access token using the refresh token.
+ */
+export const sessionQuery = queryOptions({
+  queryKey: ['session'],
+  queryFn: () =>
+    axiosInstance
+      .post<AuthenticationResponse>('/api/auth/refresh_token')
+      .then(({ data }) => data)
+      .catch((error: unknown) => {
+        // 401: no valid refresh cookie, anything else is a real failure.
+        if (getErrorStatus(error) === 401) return null;
+        throw error;
+      }),
+  staleTime: Number.POSITIVE_INFINITY,
+  retry: false
+});
+
+// Used to set token manually (sign in, sign up, sign out)
+export function setSession(session: AuthenticationResponse | null) {
+  queryClient.setQueryData(sessionQuery.queryKey, session);
+}
+
+// Uses tanstack query key (session) to set access token
+axiosInstance.interceptors.request.use((config) => {
+  const token = queryClient.getQueryData(sessionQuery.queryKey)?.accessToken;
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
+
+/** Requests where a 401 is valid and can not be refreshed. */
+const NO_REFRESH = /\/api\/auth\/(login|register|refresh_token)$/;
+
+// On requests where the JWT has expired we can refresh it and then retry the endpoint.
+axiosInstance.interceptors.response.use(undefined, async (error: AxiosError) => {
+  const config = error.config as (AxiosRequestConfig & { _retried?: boolean }) | undefined;
+  if (
+    error.response?.status !== 401 ||
+    !config ||
+    config._retried ||
+    NO_REFRESH.test(config.url ?? '')
+  ) {
+    throw error;
+  }
+  config._retried = true;
+  const session = await queryClient.query({ ...sessionQuery, staleTime: 0 });
+  if (!session) throw error; // the refresh cookie is gone too: the session is now null
+  return axiosInstance(config);
+});
+
+/** The mutator Orval calls for every endpoint. */
+export const apiClient = <T>(
+  config: AxiosRequestConfig,
+  options?: AxiosRequestConfig
+): Promise<T> => axiosInstance<T>({ ...config, ...options }).then(({ data }) => data);
+
+// Orval looks for these names in the mutator file to type errors and request bodies.
+export type ErrorType<Error> = AxiosError<Error>;
+export type BodyType<Body> = Body;
+
+/** The HTTP status of a failed API call, or undefined for network errors. */
+export function getErrorStatus(error: unknown): number | undefined {
+  return isAxiosError(error) ? error.response?.status : undefined;
+}
