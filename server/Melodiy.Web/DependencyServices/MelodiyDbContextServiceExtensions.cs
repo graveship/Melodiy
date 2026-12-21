@@ -8,7 +8,8 @@ public static class MelodiyDbContextServiceExtensions
 {
     public static IServiceCollection AddMelodiyDbContext(this IServiceCollection services, ConfigurationManager configurationManager)
     {
-        if (OpenApiDocumentGeneration.IsRunning) return services;
+        if (OpenApiDocumentGeneration.IsRunning)
+            return services.AddDbContext<MelodiyDbContext>(options => options.UseNpgsql());
 
         var connectionString = configurationManager.GetConnectionString("melodiydb");
         if (string.IsNullOrWhiteSpace(connectionString))
