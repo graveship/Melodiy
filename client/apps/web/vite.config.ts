@@ -5,7 +5,8 @@ import viteReact from '@vitejs/plugin-react';
 import { defineConfig, loadEnv } from 'vite';
 
 const config = defineConfig(({ mode }) => {
-  const env = loadEnv(mode, fileURLToPath(new URL('../..', import.meta.url)), '');
+  const envDir = fileURLToPath(new URL('../..', import.meta.url));
+  const env = loadEnv(mode, envDir, '');
 
   return {
     envDir,
