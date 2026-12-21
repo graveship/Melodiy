@@ -5,7 +5,9 @@ using Melodiy.Features.Common.Filters;
 using Melodiy.Web.DependencyServices;
 using Melodiy.Web.Middleware;
 
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.OpenApi;
 
 using Scalar.AspNetCore;
 
@@ -36,12 +38,49 @@ builder.Services.AddControllers(options =>
 });
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+// Adds OpenAPI ProblemDetails response to each api endpoint
+builder.Services.AddOpenApi(options =>
+{
+    options.AddOperationTransformer(async (operation, context, ct) =>
+    {
+        var allowsAnonymous = context.Description.ActionDescriptor.EndpointMetadata.OfType<IAllowAnonymous>().Any();
+
+        var responses = new List<(string Code, string Description)>
+        {
+            ("400", "Bad Request"),
+            ("500", "Internal Server Error")
+        };
+        if (!allowsAnonymous) responses.Add(("401", "Unauthorized"));
+
+        // One shared components/schemas/ProblemDetails, so Orval generates one model.
+        var problemDetails = await context.GetOrCreateSchemaAsync(typeof(ProblemDetails), cancellationToken: ct);
+        context.Document?.AddComponent(nameof(ProblemDetails), problemDetails);
+        var schema = new OpenApiSchemaReference(nameof(ProblemDetails), context.Document);
+
+        operation.Responses ??= new OpenApiResponses();
+        foreach (var (code, description) in responses)
+        {
+            // TryAdd: an action's own [ProducesResponseType] for the same status wins.
+            operation.Responses.TryAdd(code, new OpenApiResponse
+            {
+                Description = description,
+                Content = new Dictionary<string, OpenApiMediaType>
+                {
+                    ["application/problem+json"] = new() { Schema = schema }
+                }
+            });
+        }
+    });
+});
 
 builder.Services
        .AddProblemDetails()
        .AddExceptionHandler<GlobalExceptionHandler>()
-       .AddAuthorization()
+       .AddAuthorization(options =>
+        {
+            // Every endpoint requires authentication unless it opts out with [AllowAnonymous].
+            options.FallbackPolicy = new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build();
+        })
        .AddValidatorsFromAssemblyContaining<LoginRequestValidator>() // Register all request validators
        .AddFluentValidationAutoValidation() 
        .AddMelodiyDbContext(builder.Configuration)

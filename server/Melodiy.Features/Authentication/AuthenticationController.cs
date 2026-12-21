@@ -24,7 +24,8 @@ public class AuthenticationController(
     TimeProvider timeProvider,
     ILogger<AuthenticationController> logger) : BaseController
 {
-    [HttpPost("login")]
+    [AllowAnonymous]
+    [HttpPost("login", Name = "Login")]
     public async Task<ActionResult<AuthenticationResponse>> Login(LoginRequest loginRequestModel)
     {
         var response = await authenticationService.ValidateLogin(loginRequestModel, UserAgent);
@@ -37,7 +38,8 @@ public class AuthenticationController(
         };
     }
 
-    [HttpPost("register")]
+    [AllowAnonymous]
+    [HttpPost("register", Name = "Register")]
     public async Task<ActionResult<AuthenticationResponse>> Register(RegisterRequest registerRequestModel)
     {
         var response = await authenticationService.Register(registerRequestModel, UserAgent);
@@ -50,8 +52,7 @@ public class AuthenticationController(
         };
     }
 
-    [Authorize]
-    [HttpPost("logout")]
+    [HttpPost("logout", Name = "Logout")]
     public async Task Logout()
     {
         var userId = GetCurrentUserId()!;
@@ -64,7 +65,8 @@ public class AuthenticationController(
         }
     }
 
-    [HttpPost("refresh_token")]
+    [AllowAnonymous]
+    [HttpPost("refresh_token", Name = "RefreshToken")]
     public async Task<ActionResult<AuthenticationResponse>> RefreshToken()
     {
         // TODO: Important RefreshToken should validate UserAgent, IP, etc
