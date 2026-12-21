@@ -96,10 +96,10 @@ app.UseStaticFiles();
 if (app.Environment.IsDevelopment())
 {
     app.UseHttpsRedirection();
-    app.MapOpenApi();
+    app.MapOpenApi().AllowAnonymous();
 
     // Could make this available in any environment (depends on Orval setup in the frontend)
-    app.MapScalarApiReference();
+    app.MapScalarApiReference().AllowAnonymous();
 }
 
 // Custom Middleware
@@ -107,12 +107,14 @@ if (app.Environment.IsDevelopment())
 // App Initialisation Checks
 app.RegisterMigrations();
 
-app.UseAuthentication();
-app.UseAuthorization();
-app.MapControllers();
+// Needs to execute before authentication middleware
 app.MapWhen(
     context => !context.Request.Path.StartsWithSegments("/api"),
     spa => spa.UseRouting().UseEndpoints(e => e.MapFallbackToFile("index.html"))
 );
+
+app.UseAuthentication();
+app.UseAuthorization();
+app.MapControllers();
 
 app.Run();
