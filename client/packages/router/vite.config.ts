@@ -18,7 +18,14 @@ export default defineConfig({
     },
     rolldownOptions: {
       // External packages that should not be bundled into your library.
-      external: ['react', 'react-dom', 'react/jsx-runtime', '@tanstack/react-router']
+      external: [
+        'react',
+        'react-dom',
+        'react/jsx-runtime',
+        '@tanstack/react-router',
+        '@tanstack/react-query',
+        '@melodiy/api-client'
+      ]
     }
   }
 });
