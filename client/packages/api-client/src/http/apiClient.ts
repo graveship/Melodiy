@@ -7,6 +7,16 @@ export const queryClient = new QueryClient();
 // Relative URLs: the API is always same-origin (wwwroot in production, the Vite proxy in dev).
 const axiosInstance = axios.create({ withCredentials: true });
 
+/** One refresh exchange per browser at a time, so tabs never send the same rotating cookie twice. */
+const REFRESH_LOCK = 'melodiy:refresh-token';
+
+// Rotate refresh token once per browser.
+function exchangeRefreshToken() {
+  return navigator.locks.request(REFRESH_LOCK, () =>
+    axiosInstance.post<AuthenticationResponse>('/api/auth/refresh_token').then(({ data }) => data)
+  );
+}
+
 /**
  * Stores the signed-in users access token in memory or set to null when no authentication is present.
  * On first page load we generate a new access token using the refresh token.
@@ -14,14 +24,11 @@ const axiosInstance = axios.create({ withCredentials: true });
 export const sessionQuery = queryOptions({
   queryKey: ['session'],
   queryFn: () =>
-    axiosInstance
-      .post<AuthenticationResponse>('/api/auth/refresh_token')
-      .then(({ data }) => data)
-      .catch((error: unknown) => {
-        // 401: no valid refresh cookie, anything else is a real failure.
-        if (getErrorStatus(error) === 401) return null;
-        throw error;
-      }),
+    exchangeRefreshToken().catch((error: unknown) => {
+      // 401: no valid refresh cookie, anything else is a real failure.
+      if (getErrorStatus(error) === 401) return null;
+      throw error;
+    }),
   staleTime: Number.POSITIVE_INFINITY,
   retry: false
 });
