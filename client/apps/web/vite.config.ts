@@ -12,7 +12,7 @@ const config = defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'https://localhost:7266',
+        target: process.env.API_URL ?? 'https://localhost:7266',
         secure: false // Local certs are a headache to get them trusted
       }
     }
