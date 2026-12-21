@@ -53,11 +53,14 @@ public sealed class AuthenticationService(
             throw new ApiException(HttpStatusCode.Conflict, "Username already exists");
         }
 
+        await using var transaction = await dbContext.Database.BeginTransactionAsync();
+
         // Create user
         var user = await userService.CreateUser(request.Username, request.Password, UserRole.Default);
 
         var accessToken = jwtTokenGenerator.GenerateAccessToken(user.Id, user.Username!);
         var refreshToken = await CreateRefreshToken(user.Id, userAgent);
+        await transaction.CommitAsync();
 
         return new AuthenticationModel
         {
@@ -104,6 +107,7 @@ public sealed class AuthenticationService(
         var newRefreshToken = await CreateRefreshToken(token.User.Id, token.UserAgent);
 
         await dbContext.SaveChangesAsync();
+        await transaction.CommitAsync();
 
         return new AuthenticationModel
         {

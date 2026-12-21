@@ -74,7 +74,7 @@ public class AuthenticationController(
         if (string.IsNullOrWhiteSpace(refreshToken))
         {
             ExpireCookie();
-            throw new ApiException(HttpStatusCode.Unauthorized);
+            throw new ApiException(HttpStatusCode.Unauthorized, "Failed to refresh token.");
         }
 
         try
