@@ -1,5 +1,17 @@
 # Melodiy
 
+## Deploying
+
+Melodiy serves plain HTTP on port 8080 and does not handle TLS itself. Run it behind your own HTTPS reverse proxy, such as Caddy or nginx. 
+
+Caddy Example:
+
+```caddyfile
+melodiy.net {
+	reverse_proxy 127.0.0.1:8080
+}
+```
+
 ## API client generation
 
 The frontend's API client is generated from the server's OpenAPI document:

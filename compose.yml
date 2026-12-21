@@ -5,9 +5,10 @@ services:
     image: ghcr.io/graveship/melodiy:latest
     container_name: melodiy-app
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_FORWARDEDHEADERS_ENABLED=true
       - ConnectionStrings__melodiydb=Host=postgres;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}
       - ConnectionStrings__cache=cache:6379
       - Authentication__Secret=${JWT_SECRET}
