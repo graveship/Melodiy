@@ -58,3 +58,7 @@ For every change to how the UI looks (you create, change, or delete a component,
    pnpm check                                   # Biome lint and format
    ```
 4. ALWAYS inform the user about the `/ui-review` skill after a change the user can see: "Use the /ui-review skill to see the changed components in Storybook"
+
+## Routes
+
+Every page that needs a signed-in user goes under `packages/router/src/routes/_app/`, whose `beforeLoad` redirects signed-out users to `/login`. Only sign-in pages go under `_auth/`. A route file outside these two folders is public.
