@@ -1,5 +1,7 @@
+import { getErrorStatus, setSession, useRegister } from '@melodiy/api-client';
 import { Link } from '@melodiy/router';
 import { useAppForm } from '@melodiy/ui';
+import { useNavigate } from '@tanstack/react-router';
 import z from 'zod';
 
 // Mirrors the backend's RegisterRequestValidator (production rules).
@@ -23,18 +25,28 @@ const schema = z
     path: ['confirmPassword']
   });
 
+const USERNAME_TAKEN = 'That username is taken.';
+const REQUEST_FAILED = "Couldn't create your account. Try again in a moment.";
+
 function RegisterForm() {
+  const navigate = useNavigate();
+  const register = useRegister();
+
   const { AppField, AppForm, SubmitButton, handleSubmit } = useAppForm({
     defaultValues: { username: '', password: '', confirmPassword: '' },
     validators: {
       onChange: schema,
-      // TODO: Mock until the API is hooked up: `bob` is an existing username.
-      onSubmitAsync: async ({ value }) => {
-        await new Promise((resolve) => setTimeout(resolve, 2000)); // TODO: Simulate loading
-        if (value.username === 'bob') return { fields: { username: 'That username is taken.' } };
-        return undefined;
+      onSubmitAsync: async ({ value: { username, password } }) => {
+        try {
+          setSession(await register.mutateAsync({ data: { username, password } }));
+          return undefined;
+        } catch (error) {
+          if (getErrorStatus(error) === 409) return { fields: { username: USERNAME_TAKEN } };
+          return { fields: { confirmPassword: REQUEST_FAILED } };
+        }
       }
-    }
+    },
+    onSubmit: () => navigate({ to: '/' })
   });
 
   return (

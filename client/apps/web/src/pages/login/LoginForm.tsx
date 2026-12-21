@@ -1,4 +1,5 @@
-import { Link } from '@melodiy/router';
+import { getErrorStatus, setSession, useLogin } from '@melodiy/api-client';
+import { getRouteApi, Link, useRouter } from '@melodiy/router';
 import { useAppForm } from '@melodiy/ui';
 import z from 'zod';
 
@@ -10,20 +11,30 @@ const schema = z.object({
   password: z.string().min(1, 'Enter your password.')
 });
 
+const route = getRouteApi('/_auth/login');
+
 const LOGIN_FAILED = 'Incorrect username or password.';
+const REQUEST_FAILED = "Couldn't sign you in. Try again in a moment.";
 
 function LoginForm() {
+  const { redirect } = route.useSearch();
+  const router = useRouter();
+  const login = useLogin();
+
   const { AppField, AppForm, Subscribe, SubmitButton, handleSubmit } = useAppForm({
     defaultValues: { username: '', password: '' },
     validators: {
       onChange: schema,
-      // TODO: Mock until the API is hooked up: `bob` fails to sign in.
       onSubmitAsync: async ({ value }) => {
-        await new Promise((resolve) => setTimeout(resolve, 2000)); // TODO: Simulate loading
-        if (value.username === 'bob') return { login: LOGIN_FAILED };
-        return undefined;
+        try {
+          setSession(await login.mutateAsync({ data: value }));
+          return undefined;
+        } catch (error) {
+          return { login: getErrorStatus(error) === 401 ? LOGIN_FAILED : REQUEST_FAILED };
+        }
       }
-    }
+    },
+    onSubmit: () => router.history.push(redirect ?? '/')
   });
 
   return (
