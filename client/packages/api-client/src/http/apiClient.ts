@@ -1,5 +1,10 @@
 import { QueryClient, queryOptions } from '@tanstack/react-query';
-import axios, { type AxiosError, type AxiosRequestConfig, isAxiosError } from 'axios';
+import axios, {
+  type AxiosError,
+  type AxiosRequestConfig,
+  type InternalAxiosRequestConfig,
+  isAxiosError
+} from 'axios';
 import type { AuthenticationResponse } from '#/generated/model/index.ts';
 
 export const queryClient = new QueryClient();
@@ -38,10 +43,16 @@ export function setSession(session: AuthenticationResponse | null) {
   queryClient.setQueryData(sessionQuery.queryKey, session);
 }
 
+type RetryConfig = AxiosRequestConfig & {
+  _retried?: boolean;
+  _sentAs?: AuthenticationResponse['user']['id'] | null;
+};
+
 // Uses tanstack query key (session) to set access token
-axiosInstance.interceptors.request.use((config) => {
-  const token = queryClient.getQueryData(sessionQuery.queryKey)?.accessToken;
-  if (token) config.headers.Authorization = `Bearer ${token}`;
+axiosInstance.interceptors.request.use((config: InternalAxiosRequestConfig & RetryConfig) => {
+  const session = queryClient.getQueryData(sessionQuery.queryKey);
+  config._sentAs ??= session?.user.id ?? null;
+  if (session?.accessToken) config.headers.Authorization = `Bearer ${session.accessToken}`;
   return config;
 });
 
@@ -50,7 +61,7 @@ const NO_REFRESH = /\/api\/auth\/(login|register|refresh_token)$/;
 
 // On requests where the JWT has expired we can refresh it and then retry the endpoint.
 axiosInstance.interceptors.response.use(undefined, async (error: AxiosError) => {
-  const config = error.config as (AxiosRequestConfig & { _retried?: boolean }) | undefined;
+  const config = error.config as RetryConfig | undefined;
   if (
     error.response?.status !== 401 ||
     !config ||
@@ -61,7 +72,8 @@ axiosInstance.interceptors.response.use(undefined, async (error: AxiosError) => 
   }
   config._retried = true;
   const session = await queryClient.query({ ...sessionQuery, staleTime: 0 });
-  if (!session) throw error; // the refresh cookie is gone too: the session is now null
+  if (!session) throw error; // the refresh cookie is gone too
+  if (session.user.id !== config._sentAs) throw error;
   return axiosInstance(config);
 });
 
