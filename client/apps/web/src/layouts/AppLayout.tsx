@@ -6,7 +6,9 @@ import { useQuery } from '@tanstack/react-query';
 // TODO: Temporary will be moved to navbar
 function SignOutButton() {
   // Sign out locally even if the server call fails (cookie already gone, offline).
-  const logout = useLogout({ mutation: { onSettled: () => setSession(null) } });
+  const logout = useLogout({
+    mutation: { networkMode: 'always', onSettled: () => setSession(null) }
+  });
 
   return (
     <Button variant="ghost" loading={logout.isPending} onClick={() => logout.mutate()}>
