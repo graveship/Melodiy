@@ -1,7 +1,6 @@
 import { getErrorStatus, setSession, useRegister } from '@melodiy/api-client';
-import { Link } from '@melodiy/router';
+import { Link, useNavigate } from '@melodiy/router';
 import { useAppForm } from '@melodiy/ui';
-import { useNavigate } from '@tanstack/react-router';
 import z from 'zod';
 
 // Mirrors the backend's RegisterRequestValidator (production rules).
