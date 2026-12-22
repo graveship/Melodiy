@@ -26,6 +26,7 @@ public class AuthenticationController(
 {
     [AllowAnonymous]
     [HttpPost("login", Name = "Login")]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status401Unauthorized, "application/problem+json")]
     public async Task<ActionResult<AuthenticationResponse>> Login(LoginRequest loginRequestModel)
     {
         var response = await authenticationService.ValidateLogin(loginRequestModel, UserAgent);
@@ -40,6 +41,7 @@ public class AuthenticationController(
 
     [AllowAnonymous]
     [HttpPost("register", Name = "Register")]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict, "application/problem+json")]
     public async Task<ActionResult<AuthenticationResponse>> Register(RegisterRequest registerRequestModel)
     {
         var response = await authenticationService.Register(registerRequestModel, UserAgent);
@@ -65,6 +67,7 @@ public class AuthenticationController(
 
     [AllowAnonymous]
     [HttpPost("refresh_token", Name = "RefreshToken")]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status401Unauthorized, "application/problem+json")]
     public async Task<ActionResult<AuthenticationResponse>> RefreshToken()
     {
         // TODO: Important RefreshToken should validate UserAgent, IP, etc

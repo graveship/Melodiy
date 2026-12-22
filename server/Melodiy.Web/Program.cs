@@ -4,6 +4,7 @@ using Melodiy.Features.Authentication.Validators;
 using Melodiy.Features.Common.Filters;
 using Melodiy.Web.DependencyServices;
 using Melodiy.Web.Middleware;
+using Melodiy.Web.OpenApi;
 
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -35,6 +36,7 @@ builder.Services.Configure<ApiBehaviorOptions>(options =>
 builder.Services.AddControllers(options =>
 {
     options.Filters.Add<ModelStateValidationFilter>();
+    options.Conventions.Add(new DefaultSuccessResponseConvention());
 });
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
