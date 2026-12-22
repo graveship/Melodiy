@@ -17,9 +17,11 @@ export {
   getRouteApi,
   HeadContent,
   Link,
+  Navigate,
   Outlet,
   RouterProvider,
   useLocation,
+  useNavigate,
   useRouteContext,
   useRouter
 } from '@tanstack/react-router';

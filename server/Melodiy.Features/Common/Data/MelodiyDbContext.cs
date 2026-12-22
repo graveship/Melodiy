@@ -14,6 +14,8 @@ public class MelodiyDbContext(DbContextOptions<MelodiyDbContext> options) : DbCo
 
     public DbSet<RefreshToken> RefreshTokens { get; set; }
 
+    public DbSet<UserSession> UserSessions { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);

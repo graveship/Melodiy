@@ -3,23 +3,23 @@
   "globalDependencies": ["**/.env.*local", "tsconfig.base.json", "biome.json"],
   "tasks": {
     "build": {
-      "dependsOn": ["^build"],
+      "dependsOn": ["^build", "^generate"],
       "outputs": ["dist/**", ".vite/**", "build/**", "storybook-static/**"]
     },
     "dev": {
       "cache": false,
       "persistent": true,
-      "dependsOn": ["^build"]
+      "dependsOn": ["^build", "^generate"]
     },
     "lint": {
       "dependsOn": ["^build"]
     },
     "typecheck": {
-      "dependsOn": ["^build"],
+      "dependsOn": ["^build", "^generate", "generate"],
       "outputs": []
     },
     "generate": {
-      "inputs": ["schema/**", "orval.config.ts"],
+      "inputs": ["schema/**", "orval.config.ts", "src/http/**"],
       "outputs": ["src/generated/**"]
     },
     "clean": {

@@ -21,7 +21,10 @@ public interface IAuthenticationService
     Task<AuthenticationModel> RefreshToken(string refreshToken);
 
     /// <summary>
-    /// Removes a specific refresh token for a user (logout).
+    /// Ends the user's session (logout)
     /// </summary>
-    Task RemoveRefreshToken(string refreshToken, int userId);
+    /// <param name="userId">The userId of the authenticated user.</param>
+    /// <param name="accessTokenSessionId">The session ID from the access token.</param>
+    /// <param name="refreshToken">The refresh token.</param>
+    Task ClearSession(int userId, Guid accessTokenSessionId, string? refreshToken);
 }

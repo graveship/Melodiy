@@ -8,8 +8,27 @@
   "exports": {
     ".": "./src/index.ts"
   },
+  "imports": {
+    "#/*": "./src/*"
+  },
   "scripts": {
+    "dev": "orval --watch",
+    "generate": "orval",
     "typecheck": "tsc --noEmit",
     "lint": "biome lint ."
+  },
+  "dependencies": {
+    "axios": "catalog:"
+  },
+  "peerDependencies": {
+    "@tanstack/react-query": "catalog:",
+    "react": "catalog:"
+  },
+  "devDependencies": {
+    "@tanstack/react-query": "catalog:",
+    "@types/react": "catalog:",
+    "orval": "catalog:",
+    "react": "catalog:",
+    "typescript": "catalog:"
   }
 }

@@ -12,19 +12,21 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Logging;
 
 using System;
+using System.IdentityModel.Tokens.Jwt;
 using System.Net;
+using System.Security.Claims;
 
 [Route("api/auth")]
 public class AuthenticationController(
     IAuthenticationService authenticationService,
     IHostEnvironment hostEnvironment,
-    TimeProvider timeProvider,
-    ILogger<AuthenticationController> logger) : BaseController
+    TimeProvider timeProvider) : BaseController
 {
-    [HttpPost("login")]
+    [AllowAnonymous]
+    [HttpPost("login", Name = "Login")]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status401Unauthorized, "application/problem+json")]
     public async Task<ActionResult<AuthenticationResponse>> Login(LoginRequest loginRequestModel)
     {
         var response = await authenticationService.ValidateLogin(loginRequestModel, UserAgent);
@@ -37,7 +39,9 @@ public class AuthenticationController(
         };
     }
 
-    [HttpPost("register")]
+    [AllowAnonymous]
+    [HttpPost("register", Name = "Register")]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict, "application/problem+json")]
     public async Task<ActionResult<AuthenticationResponse>> Register(RegisterRequest registerRequestModel)
     {
         var response = await authenticationService.Register(registerRequestModel, UserAgent);
@@ -50,53 +54,51 @@ public class AuthenticationController(
         };
     }
 
-    [Authorize]
-    [HttpPost("logout")]
+    [HttpPost("logout", Name = "Logout")]
     public async Task Logout()
     {
-        var userId = GetCurrentUserId()!;
+        var userId = GetCurrentUserId();
+        var sessionId = GetCurrentSessionId();
         var refreshToken = Request.Cookies["refreshToken"];
         ExpireCookie();
 
-        if (!string.IsNullOrWhiteSpace(refreshToken))
-        {
-            await authenticationService.RemoveRefreshToken(refreshToken, userId);
-        }
+        await authenticationService.ClearSession(userId, sessionId, refreshToken);
     }
 
-    [HttpPost("refresh_token")]
+    [AllowAnonymous]
+    [HttpPost("refresh_token", Name = "RefreshToken")]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status401Unauthorized, "application/problem+json")]
     public async Task<ActionResult<AuthenticationResponse>> RefreshToken()
     {
         // TODO: Important RefreshToken should validate UserAgent, IP, etc
         var refreshToken = Request.Cookies["refreshToken"];
         if (string.IsNullOrWhiteSpace(refreshToken))
         {
-            ExpireCookie();
-            throw new ApiException(HttpStatusCode.Unauthorized);
+            throw new ApiException(HttpStatusCode.Unauthorized, "Failed to refresh token.");
         }
 
-        try
-        {
-            var response = await authenticationService.RefreshToken(refreshToken);
-            SetRefreshToken(response.RefreshToken);
+        var response = await authenticationService.RefreshToken(refreshToken);
+        SetRefreshToken(response.RefreshToken);
 
-            return new AuthenticationResponse
-            {
-                User = response.User,
-                AccessToken = response.AccessToken
-            };
-        }
-        catch (ApiException)
+        return new AuthenticationResponse
         {
-            ExpireCookie();
-            throw;
-        }
-        catch (Exception ex)
+            User = response.User,
+            AccessToken = response.AccessToken
+        };
+    }
+
+    /// <summary>
+    /// Gets the session the current access token was issued for (its <c>sid</c> claim).
+    /// </summary>
+    private Guid GetCurrentSessionId()
+    {
+        var sid = User.FindFirst(ClaimTypes.Sid)?.Value ?? User.FindFirst(JwtRegisteredClaimNames.Sid)?.Value;
+        if (!Guid.TryParse(sid, out var sessionId))
         {
-            logger.LogError(ex, "Refresh token exchange failed");
-            ExpireCookie();
-            throw new ApiException(HttpStatusCode.Unauthorized);
+            throw new ApiException(HttpStatusCode.Unauthorized, "Invalid session identifier claim");
         }
+
+        return sessionId;
     }
 
     private void SetRefreshToken(RefreshTokenResponse token) =>

@@ -16,7 +16,7 @@ public sealed class JwtTokenGenerator(TimeProvider timeProvider, IOptions<Authen
 {
     private readonly AuthenticationSettings _authenticationSettings = jwtOptions.Value;
 
-    public string GenerateAccessToken(int id, string username)
+    public string GenerateAccessToken(int id, string username, Guid sessionId)
     {
         var signingCredentials = new SigningCredentials(
             new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_authenticationSettings.Secret)),
@@ -26,6 +26,7 @@ public sealed class JwtTokenGenerator(TimeProvider timeProvider, IOptions<Authen
         {
             new Claim(JwtRegisteredClaimNames.Sub, id.ToString()),
             new Claim(JwtRegisteredClaimNames.Name, username),
+            new Claim(JwtRegisteredClaimNames.Sid, sessionId.ToString()),
             new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
         };
 

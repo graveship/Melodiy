@@ -9,7 +9,7 @@ public class ModelStateValidationFilter : IActionFilter
     {
         if (!context.ModelState.IsValid)
         {
-            context.Result = new UnprocessableEntityObjectResult(
+            context.Result = new BadRequestObjectResult(
                 new ValidationProblemDetails(context.ModelState));
         }
     }

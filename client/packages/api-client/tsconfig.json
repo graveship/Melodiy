@@ -1,6 +1,6 @@
 {
   "extends": "../../tsconfig.base.json",
-  "include": ["src/**/*"],
+  "include": ["src/**/*", "orval.config.ts"],
   "compilerOptions": {
     "lib": ["ES2022", "DOM"],
     "noEmit": true

@@ -19,9 +19,9 @@ public abstract class BaseController : ControllerBase
     private const string DefaultBadRequestMessage = "The request was invalid.";
 
     /// <summary>
-    /// Gets the current authenticated user's ID from the JWT token claims.
+    /// Gets the current authenticated user's ID from the JWT token claims or throws a 401 exception.
     /// </summary>
-    /// <returns>User ID if authenticated, null otherwise.</returns>
+    /// <returns>User ID</returns>
     protected int GetCurrentUserId()
     {
         var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;

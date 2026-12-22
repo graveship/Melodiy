@@ -19,7 +19,9 @@
   },
   "dependencies": {
     "@tanstack/history": "catalog:",
+    "@tanstack/react-query": "catalog:",
     "@tanstack/react-router": "catalog:",
+    "@melodiy/api-client": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:"
   },
