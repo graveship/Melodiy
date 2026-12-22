@@ -12,7 +12,8 @@ RUN pnpm turbo build --filter=@melodiy/web
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS backend-build
 WORKDIR /src
 
-# Copy .csproj first to restore NuGet packages
+# Copy .csproj and central props first to restore NuGet packages
+COPY server/Directory.Build.props server/Directory.Packages.props server/nuget.config ./
 COPY server/Melodiy.Web/Melodiy.Web.csproj Melodiy.Web/
 COPY server/Melodiy.Features/Melodiy.Features.csproj Melodiy.Features/
 COPY server/Melodiy.ServiceDefaults/Melodiy.ServiceDefaults.csproj Melodiy.ServiceDefaults/

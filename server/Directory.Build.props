@@ -1,0 +1,8 @@
+<Project>
+  <!-- Shared by every project under server/. A project sets only what differs. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+</Project>
