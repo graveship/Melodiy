@@ -14,11 +14,16 @@ const axiosInstance = axios.create({ withCredentials: true });
 
 /** One refresh exchange per browser at a time, so tabs never send the same rotating cookie twice. */
 const REFRESH_LOCK = 'melodiy:refresh-token';
+const REFRESH_TIMEOUT_MS = 10_000;
 
 // Rotate refresh token once per browser.
 function exchangeRefreshToken() {
   return navigator.locks.request(REFRESH_LOCK, () =>
-    axiosInstance.post<AuthenticationResponse>('/api/auth/refresh_token').then(({ data }) => data)
+    axiosInstance
+      .post<AuthenticationResponse>('/api/auth/refresh_token', undefined, {
+        timeout: REFRESH_TIMEOUT_MS
+      })
+      .then(({ data }) => data)
   );
 }
 
