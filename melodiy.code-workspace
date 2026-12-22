@@ -1,8 +1,13 @@
 {
   "folders": [
+    { "name": "melodiy", "path": "." },
     { "name": "client", "path": "client" },
-    { "name": "server", "path": "server" },
-    { "name": "root", "path": "." }
+    { "name": "server", "path": "server" }
   ],
-  "settings": {}
+  "settings": {
+    "files.exclude": {
+      "client": true,
+      "server": true
+    }
+  }
 }
