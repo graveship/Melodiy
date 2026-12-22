@@ -12,7 +12,6 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Logging;
 
 using System;
 using System.Net;
@@ -21,8 +20,7 @@ using System.Net;
 public class AuthenticationController(
     IAuthenticationService authenticationService,
     IHostEnvironment hostEnvironment,
-    TimeProvider timeProvider,
-    ILogger<AuthenticationController> logger) : BaseController
+    TimeProvider timeProvider) : BaseController
 {
     [AllowAnonymous]
     [HttpPost("login", Name = "Login")]
@@ -73,32 +71,17 @@ public class AuthenticationController(
         var refreshToken = Request.Cookies["refreshToken"];
         if (string.IsNullOrWhiteSpace(refreshToken))
         {
-            ExpireCookie();
             throw new ApiException(HttpStatusCode.Unauthorized, "Failed to refresh token.");
         }
 
-        try
-        {
-            var response = await authenticationService.RefreshToken(refreshToken);
-            SetRefreshToken(response.RefreshToken);
+        var response = await authenticationService.RefreshToken(refreshToken);
+        SetRefreshToken(response.RefreshToken);
 
-            return new AuthenticationResponse
-            {
-                User = response.User,
-                AccessToken = response.AccessToken
-            };
-        }
-        catch (ApiException)
+        return new AuthenticationResponse
         {
-            ExpireCookie();
-            throw;
-        }
-        catch (Exception ex)
-        {
-            logger.LogError(ex, "Refresh token exchange failed");
-            ExpireCookie();
-            throw new ApiException(HttpStatusCode.Unauthorized);
-        }
+            User = response.User,
+            AccessToken = response.AccessToken
+        };
     }
 
     private void SetRefreshToken(RefreshTokenResponse token) =>
