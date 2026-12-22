@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm check)",
+      "Bash(pnpm typecheck)",
+      "Bash(pnpm typecheck --force)",
+      "Bash(pnpm --filter @melodiy/ui typecheck)",
+      "Bash(pnpm --filter @melodiy/web typecheck)",
+      "Bash(pnpm --filter @melodiy/api-client typecheck)",
+      "Bash(pnpm --filter @melodiy/storybook typecheck)",
+      "Bash(pnpm exec tsc --noEmit *)",
+      "Bash(pnpm --filter @melodiy/storybook build)",
+      "Bash(pnpm --filter @melodiy/web build)",
+      "Bash(dotnet build server/Melodiy.Web)",
+      "Bash(dotnet build server/Melodiy.Web/Melodiy.Web.csproj)",
+      "Bash(dotnet build Melodiy.Web)",
+      "Bash(dotnet build Melodiy.Web/Melodiy.Web.csproj)",
+      "mcp__figma__get_metadata",
+      "mcp__figma__get_screenshot",
+      "mcp__figma__get_design_context"
+    ]
+  }
+}
