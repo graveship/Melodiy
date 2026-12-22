@@ -11,7 +11,7 @@ public sealed class AuthorizationPolicyTests(MelodiyApiFactory factory)
     private const string EndpointWithoutAllowAnonymous = "api/auth/logout";
 
     [Fact]
-    public async Task EndpointWithoutAllowAnonymous_WhenSignedOut_Returns401()
+    public async Task EndpointWithoutAllowAnonymous_WhenSignedOut_Returns401Challenge()
     {
         // Arrange
         var ct = TestContext.Current.CancellationToken;
@@ -21,11 +21,14 @@ public sealed class AuthorizationPolicyTests(MelodiyApiFactory factory)
         var response = await client.PostAsync(EndpointWithoutAllowAnonymous, content: null, ct);
 
         // Assert
+        var challenges = response.Headers.WwwAuthenticate.Select(header => header.ToString());
+
         response.Should().Be401Unauthorized();
+        challenges.Should().ContainSingle().Which.Should().Be("Bearer");
     }
 
     [Fact]
-    public async Task EndpointWithoutAllowAnonymous_WithInvalidAccessToken_Returns401()
+    public async Task EndpointWithoutAllowAnonymous_WithInvalidAccessToken_Returns401Challenge()
     {
         // Arrange
         var ct = TestContext.Current.CancellationToken;
@@ -35,6 +38,9 @@ public sealed class AuthorizationPolicyTests(MelodiyApiFactory factory)
         var response = await client.PostAsync(EndpointWithoutAllowAnonymous, content: null, ct);
 
         // Assert
+        var challenges = response.Headers.WwwAuthenticate.Select(header => header.ToString());
+
         response.Should().Be401Unauthorized();
+        challenges.Should().ContainSingle().Which.Should().Be("Bearer error=\"invalid_token\"");
     }
 }
