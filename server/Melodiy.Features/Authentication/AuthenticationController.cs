@@ -14,7 +14,9 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Hosting;
 
 using System;
+using System.IdentityModel.Tokens.Jwt;
 using System.Net;
+using System.Security.Claims;
 
 [Route("api/auth")]
 public class AuthenticationController(
@@ -53,14 +55,12 @@ public class AuthenticationController(
     [HttpPost("logout", Name = "Logout")]
     public async Task Logout()
     {
-        var userId = GetCurrentUserId()!;
+        var userId = GetCurrentUserId();
+        var sessionId = GetCurrentSessionId();
         var refreshToken = Request.Cookies["refreshToken"];
         ExpireCookie();
 
-        if (!string.IsNullOrWhiteSpace(refreshToken))
-        {
-            await authenticationService.RemoveRefreshToken(refreshToken, userId);
-        }
+        await authenticationService.ClearSession(userId, sessionId, refreshToken);
     }
 
     [AllowAnonymous]
@@ -82,6 +82,20 @@ public class AuthenticationController(
             User = response.User,
             AccessToken = response.AccessToken
         };
+    }
+
+    /// <summary>
+    /// Gets the session the current access token was issued for (its <c>sid</c> claim).
+    /// </summary>
+    private Guid GetCurrentSessionId()
+    {
+        var sid = User.FindFirst(ClaimTypes.Sid)?.Value ?? User.FindFirst(JwtRegisteredClaimNames.Sid)?.Value;
+        if (!Guid.TryParse(sid, out var sessionId))
+        {
+            throw new ApiException(HttpStatusCode.Unauthorized, "Invalid session identifier claim");
+        }
+
+        return sessionId;
     }
 
     private void SetRefreshToken(RefreshTokenResponse token) =>

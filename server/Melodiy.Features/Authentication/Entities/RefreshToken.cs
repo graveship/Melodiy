@@ -25,4 +25,8 @@ public class RefreshToken : BaseEntity
     public int UserId { get; init; }
 
     public UserEntity User { get; set; } = null!;
+
+    public Guid SessionId { get; init; }
+
+    public UserSession Session { get; set; } = null!;
 }

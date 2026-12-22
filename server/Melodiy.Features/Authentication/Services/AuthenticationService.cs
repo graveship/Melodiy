@@ -35,8 +35,9 @@ public sealed class AuthenticationService(
             throw new ApiException(HttpStatusCode.Unauthorized, "Invalid username or password");
         }
 
-        var accessToken = jwtTokenGenerator.GenerateAccessToken(user.Id, user.Username!);
-        var refreshToken = await CreateRefreshToken(user.Id, userAgent);
+        var sessionId = CreateSession(user.Id);
+        var accessToken = jwtTokenGenerator.GenerateAccessToken(user.Id, user.Username, sessionId);
+        var refreshToken = await CreateRefreshToken(user.Id, sessionId, userAgent);
 
         return new AuthenticationModel
         {
@@ -58,8 +59,9 @@ public sealed class AuthenticationService(
         // Create user
         var user = await userService.CreateUser(request.Username, request.Password, UserRole.Default);
 
-        var accessToken = jwtTokenGenerator.GenerateAccessToken(user.Id, user.Username!);
-        var refreshToken = await CreateRefreshToken(user.Id, userAgent);
+        var sessionId = CreateSession(user.Id);
+        var accessToken = jwtTokenGenerator.GenerateAccessToken(user.Id, user.Username, sessionId);
+        var refreshToken = await CreateRefreshToken(user.Id, sessionId, userAgent);
         await transaction.CommitAsync();
 
         return new AuthenticationModel
@@ -103,8 +105,8 @@ public sealed class AuthenticationService(
             throw new ApiException(HttpStatusCode.Unauthorized, "Invalid refresh token");
         }
 
-        var accessToken = jwtTokenGenerator.GenerateAccessToken(token.User.Id, token.User.Username);
-        var newRefreshToken = await CreateRefreshToken(token.User.Id, token.UserAgent);
+        var accessToken = jwtTokenGenerator.GenerateAccessToken(token.User.Id, token.User.Username, token.SessionId);
+        var newRefreshToken = await CreateRefreshToken(token.User.Id, token.SessionId, token.UserAgent);
 
         await dbContext.SaveChangesAsync();
         await transaction.CommitAsync();
@@ -117,18 +119,38 @@ public sealed class AuthenticationService(
         };
     }
 
-    public async Task RemoveRefreshToken(string refreshToken, int userId)
+    private Guid CreateSession(int userId)
     {
-        var tokenDetails = await dbContext.RefreshTokens
-                                          .Include(x => x.User)
-                                          .FirstOrDefaultAsync(x => x.Token == ComputeRefreshTokenHash(refreshToken));
-        if (tokenDetails == null || tokenDetails.UserId != userId)
+        var session = new UserSession { Id = Guid.CreateVersion7(), UserId = userId };
+        dbContext.UserSessions.Add(session);
+        return session.Id;
+    }
+
+    public async Task ClearSession(int userId, Guid accessTokenSessionId, string? refreshToken)
+    {
+        var sessionIds = new List<Guid> { accessTokenSessionId };
+
+        // The access token and refresh token can potentially (rare) be out of sync from each other, we need to check the refresh token's session too.
+        if (!string.IsNullOrWhiteSpace(refreshToken))
         {
-            return;
+            var hash = ComputeRefreshTokenHash(refreshToken);
+            var cookieSessionId = await dbContext.RefreshTokens
+                                                 .Where(rt => rt.Token == hash && rt.UserId == userId)
+                                                 .Select(rt => (Guid?)rt.SessionId)
+                                                 .FirstOrDefaultAsync();
+
+            if (cookieSessionId is { } id) sessionIds.Add(id);
         }
 
-        dbContext.RefreshTokens.Remove(tokenDetails);
-        await dbContext.SaveChangesAsync();
+        // Cascading delete on UserSessions alone can cause a deadlock between Refreshing and Clearing
+        // Manually deleting all RefreshTokens related to the session gives us a fallback in case the UserSession has a lock on it.
+        await dbContext.RefreshTokens
+                       .Where(rt => rt.UserId == userId && sessionIds.Contains(rt.SessionId))
+                       .ExecuteDeleteAsync();
+
+        await dbContext.UserSessions
+                       .Where(s => s.UserId == userId && sessionIds.Contains(s.Id))
+                       .ExecuteDeleteAsync();
     }
 
     private static string ComputeRefreshTokenHash(string token)
@@ -137,7 +159,7 @@ public sealed class AuthenticationService(
         return Convert.ToHexString(hashBytes).ToLowerInvariant();
     }
 
-    private async Task<RefreshTokenResponse> CreateRefreshToken(int userId, string? userAgent)
+    private async Task<RefreshTokenResponse> CreateRefreshToken(int userId, Guid sessionId, string? userAgent)
     {
         //TODO: Should we verify previously created refresh tokens and prune any old ones?
         var tokenDetails = jwtTokenGenerator.GenerateRefreshToken();
@@ -147,6 +169,7 @@ public sealed class AuthenticationService(
             Token = ComputeRefreshTokenHash(tokenDetails.Token),
             Expires = tokenDetails.Expires,
             UserId = userId,
+            SessionId = sessionId,
             UserAgent = userAgent
         });
         await dbContext.SaveChangesAsync();

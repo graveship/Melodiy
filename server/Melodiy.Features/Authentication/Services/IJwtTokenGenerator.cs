@@ -4,7 +4,7 @@ using Melodiy.Features.Authentication.Contracts.Responses;
 
 public interface IJwtTokenGenerator
 {
-    string GenerateAccessToken(int id, string username);
+    string GenerateAccessToken(int id, string username, Guid sessionId);
 
     RefreshTokenResponse GenerateRefreshToken();
 }
