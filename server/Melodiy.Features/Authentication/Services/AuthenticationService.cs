@@ -8,6 +8,7 @@ using Melodiy.Features.Authentication.Contracts.Responses;
 using Melodiy.Features.Authentication.Entities;
 using Melodiy.Features.Common.Data;
 using Melodiy.Features.Common.Exceptions;
+using Melodiy.Features.Common.Extensions;
 using Melodiy.Features.User.Enums;
 using Melodiy.Features.User.Mappers;
 using Melodiy.Features.User.Services;
@@ -22,7 +23,8 @@ using System.Text;
 public sealed class AuthenticationService(
     MelodiyDbContext dbContext,
     IUserService userService,
-    IJwtTokenGenerator jwtTokenGenerator) : IAuthenticationService
+    IJwtTokenGenerator jwtTokenGenerator,
+    TimeProvider timeProvider) : IAuthenticationService
 {
     public async Task<AuthenticationModel> ValidateLogin(LoginRequest request, string? userAgent)
     {
@@ -87,7 +89,7 @@ public sealed class AuthenticationService(
             throw new ApiException(HttpStatusCode.Unauthorized, "Invalid refresh token");
         }
 
-        if (token.Expires < DateTime.UtcNow)
+        if (token.Expires < timeProvider.UtcNow())
         {
             // Remove expired token
             dbContext.RefreshTokens.Remove(token);
