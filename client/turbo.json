@@ -22,6 +22,11 @@
       "dependsOn": ["^build", "^generate", "generate"],
       "outputs": []
     },
+    "@melodiy/storybook#test": {
+      "dependsOn": ["^build", "^generate", "generate"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/packages/*/src/**"],
+      "outputs": []
+    },
     "generate": {
       "inputs": ["schema/**", "orval.config.ts", "src/http/**"],
       "outputs": ["src/generated/**"]
