@@ -10,6 +10,7 @@ export default defineConfig({
       client: 'react-query',
       httpClient: 'axios',
       clean: true,
+      mock: { indexMockFiles: true, generators: [{ type: 'msw' }] },
       override: {
         mutator: { path: './src/http/apiClient.ts', name: 'apiClient' }
       }

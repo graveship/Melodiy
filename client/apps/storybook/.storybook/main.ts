@@ -14,7 +14,11 @@ export default defineMain({
   stories: ['../../../packages/*/src/**/*.mdx', '../../../packages/*/src/**/*.stories.@(ts|tsx)'],
   // The web app's artwork, so stories can show real covers at the same URLs (/collage/…)
   staticDirs: [{ from: '../../web/public/collage', to: '/collage' }],
-  addons: [getAbsolutePath('@storybook/addon-a11y'), getAbsolutePath('@storybook/addon-docs')],
+  addons: [
+    getAbsolutePath('@storybook/addon-a11y'),
+    getAbsolutePath('@storybook/addon-docs'),
+    getAbsolutePath('@storybook/addon-vitest')
+  ],
   async viteFinal(config) {
     return mergeConfig(config, {
       plugins: [tailwindcss()]

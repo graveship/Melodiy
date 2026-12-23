@@ -35,7 +35,6 @@
     "@types/react-dom": "catalog:",
     "storybook": "catalog:",
     "typescript": "catalog:",
-    "vite": "catalog:",
-    "vitest": "catalog:"
+    "vite": "catalog:"
   }
 }

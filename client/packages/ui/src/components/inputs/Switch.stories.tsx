@@ -10,10 +10,12 @@ const meta = preview.meta({
 });
 
 export const Off = meta.story({
-  play: async ({ canvas }) => {
+  play: async ({ args, canvas, userEvent }) => {
     const toggle = canvas.getByRole('switch', { name: 'Autoplay' });
     await expect(toggle).not.toBeChecked();
+    await userEvent.click(toggle);
     await expect(toggle).toBeChecked();
+    await expect(args.onCheckedChange).toHaveBeenCalledOnce();
   }
 });
 

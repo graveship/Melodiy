@@ -3,6 +3,7 @@
   "include": ["src/**/*", "orval.config.ts"],
   "compilerOptions": {
     "lib": ["ES2022", "DOM"],
+    "allowImportingTsExtensions": true,
     "noEmit": true
   }
 }

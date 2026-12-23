@@ -51,13 +51,22 @@ For every change to how the UI looks (you create, change, or delete a component,
 
 1. `/component-docs`: look up the components to reuse, with their props and usage examples, before you edit any file.
 2. `/write-stories`: every component you create or change gets stories, written with the current best practices for this Storybook version and this project, in the story format above.
-3. Check the stories compile and render:
+3. Check the stories compile, render and pass:
    ```sh
    pnpm --filter <package> typecheck            # stories type-check against their components
    pnpm --filter @melodiy/storybook build       # every story builds
+   pnpm test                                    # every story and unit test passes (see Tests)
    pnpm check                                   # Biome lint and format
    ```
 4. ALWAYS inform the user about the `/ui-review` skill after a change the user can see: "Use the /ui-review skill to see the changed components in Storybook"
+
+## Tests
+
+Run `pnpm test` from `client/`. A change is done when every test passes. Tests run in headless Chromium through Vitest browser mode; on a new machine, install it once with `pnpm --filter @melodiy/storybook exec playwright install chromium`.
+
+- Stories are the component tests: `@storybook/addon-vitest` (`apps/storybook/vitest.config.ts`) runs every story, so a story without a `play` function is still a render check. Put behaviour in `play` functions: drive the component, then assert what the user sees and which `fn()` callbacks fired.
+- Logic outside components gets a Vitest test beside its file (`apiClient.ts` → `apiClient.test.ts`), with a `vitest.config.ts` and a `test` script in its package. Mock the API with MSW: in `packages/api-client`, add handlers to the shared `worker` from `#/test/worker.ts` with `worker.use(...)`. Its setup file (`src/test/setup.ts`) starts it, resets the handlers after each test, and fails any `/api/` request without a handler as a network error. A new package that tests against the API copies this setup and the worker script in `public/`. For a real endpoint, use the handlers Orval generates from the OpenAPI document, imported from `@melodiy/api-client/mocks` (`getLoginMockHandler(response)` answers 200 with `response`, or with Faker data when it gets none). Write the handler yourself only for a status the generated ones can't return, such as a 401, as `packages/api-client/src/http/apiClient.test.ts` does.
+- Prove a new test by briefly breaking the code it covers: it goes red, then revert.
 
 ## Routes
 

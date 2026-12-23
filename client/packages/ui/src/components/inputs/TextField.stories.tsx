@@ -21,9 +21,11 @@ const meta = preview.meta({
 });
 
 export const Default = meta.story({
-  play: async ({ args, canvas }) => {
+  play: async ({ args, canvas, userEvent }) => {
     const input = canvas.getByLabelText('Username');
     await expect(input).toHaveValue('graveship');
+    await userEvent.type(input, '99');
+    await expect(input).toHaveValue('graveship99');
     await expect(args.onValueChange).toHaveBeenCalled();
   }
 });
@@ -42,7 +44,7 @@ export const Placeholder = meta.story({
   play: async ({ canvas }) => {
     const input = canvas.getByLabelText('Username');
     await expect(input).toHaveValue('');
-    await expect(input).toHaveAttribute('placeholder', 'graveship');
+    await expect(input).toHaveAttribute('placeholder', 'sameolemeek');
   }
 });
 

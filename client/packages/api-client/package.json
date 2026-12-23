@@ -6,7 +6,8 @@
   "main": "./src/index.ts",
   "types": "./src/index.ts",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./mocks": "./src/mocks.ts"
   },
   "imports": {
     "#/*": "./src/*"
@@ -14,6 +15,7 @@
   "scripts": {
     "dev": "orval --watch",
     "generate": "orval",
+    "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "lint": "biome lint ."
   },
@@ -25,10 +27,22 @@
     "react": "catalog:"
   },
   "devDependencies": {
+    "@faker-js/faker": "catalog:",
     "@tanstack/react-query": "catalog:",
     "@types/react": "catalog:",
+    "@vitest/browser": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
+    "msw": "catalog:",
     "orval": "catalog:",
+    "playwright": "catalog:",
     "react": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
   }
 }
