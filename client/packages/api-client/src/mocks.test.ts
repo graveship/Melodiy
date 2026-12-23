@@ -1,18 +1,7 @@
-import { setupWorker } from 'msw/browser';
-import { afterAll, afterEach, beforeAll, expect, test } from 'vitest';
+import { expect, test } from 'vitest';
 import { login } from './generated/endpoints/authentication/authentication';
 import { getAuthenticationMock, getLoginMockHandler } from './mocks';
-
-// The generated handlers must match the generated client's URLs, through the real apiClient.
-const worker = setupWorker();
-
-beforeAll(async () => {
-  await worker.start({ quiet: true });
-});
-
-afterEach(() => worker.resetHandlers());
-
-afterAll(() => worker.stop());
+import { worker } from './test/worker';
 
 test('a tag mock answers its endpoints with schema-shaped data', async () => {
   // Arrange

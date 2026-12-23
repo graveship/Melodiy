@@ -1,38 +1,16 @@
-import { getRefreshTokenMockHandler } from '@melodiy/api-client/mocks';
 import { HttpResponse, http, type RequestHandlerOptions } from 'msw';
-import { setupWorker } from 'msw/browser';
-import { HttpNetworkFrame } from 'msw/experimental';
-import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
+import { afterEach, describe, expect, test, vi } from 'vitest';
 import type { AuthenticationResponse } from '#/generated/model/index.ts';
+import { getRefreshTokenMockHandler } from '#/mocks.ts';
+import { worker } from '#/test/worker.ts';
 import { apiClient, queryClient, sessionQuery, setSession } from './apiClient';
 
 const REFRESH_URL = '/api/auth/refresh_token';
 const REFRESH_LOCK = 'melodiy:refresh-token';
 const PROTECTED_URL = '/api/test';
 
-const worker = setupWorker();
-
-beforeAll(async () => {
-  await worker.start({
-    quiet: true,
-    // Vitest loads the test modules over HTTP too: only API calls must have a handler.
-    onUnhandledFrame({ frame, defaults }) {
-      if (
-        frame instanceof HttpNetworkFrame &&
-        new URL(frame.data.request.url).pathname.startsWith('/api/')
-      ) {
-        defaults.error();
-      }
-    }
-  });
-});
-
-afterEach(() => {
-  worker.resetHandlers();
-  queryClient.clear();
-});
-
-afterAll(() => worker.stop());
+// The worker starts and resets in #/test/setup.ts; the session cache is this module's to reset.
+afterEach(() => queryClient.clear());
 
 function session(userId: number, accessToken: string): AuthenticationResponse {
   return { user: { id: userId, username: `user-${userId}`, role: 0 }, accessToken };

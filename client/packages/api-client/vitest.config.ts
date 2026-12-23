@@ -7,6 +7,7 @@ export default defineConfig({
   test: {
     name: 'api-client',
     include: ['src/**/*.test.ts'],
+    setupFiles: ['src/test/setup.ts'],
     browser: {
       enabled: true,
       headless: true,
