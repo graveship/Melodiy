@@ -1,4 +1,5 @@
-import { HttpResponse, http } from 'msw';
+import { getRefreshTokenMockHandler } from '@melodiy/api-client/mocks';
+import { HttpResponse, http, type RequestHandlerOptions } from 'msw';
 import { setupWorker } from 'msw/browser';
 import { HttpNetworkFrame } from 'msw/experimental';
 import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
@@ -37,14 +38,30 @@ function session(userId: number, accessToken: string): AuthenticationResponse {
   return { user: { id: userId, username: `user-${userId}`, role: 0 }, accessToken };
 }
 
-/** Answers the refresh endpoint with `respond`, and counts the calls. */
-function mockRefresh(respond: () => Response) {
+/** Answers the refresh endpoint with `response` through Orval's generated handler, and counts the calls. */
+function mockRefresh(response: AuthenticationResponse) {
   const calls = { count: 0 };
   worker.use(
-    http.post(REFRESH_URL, () => {
+    getRefreshTokenMockHandler(() => {
       calls.count++;
-      return respond();
+      return response;
     })
+  );
+  return calls;
+}
+
+/** Fails the refresh endpoint with `respond` (a status or network error the generated handler can't return), and counts the calls. */
+function mockRefreshFailure(respond: () => Response, options?: RequestHandlerOptions) {
+  const calls = { count: 0 };
+  worker.use(
+    http.post(
+      REFRESH_URL,
+      () => {
+        calls.count++;
+        return respond();
+      },
+      options
+    )
   );
   return calls;
 }
@@ -69,7 +86,7 @@ const getProtected = () => apiClient<{ ok: boolean }>({ url: PROTECTED_URL, meth
 describe('sessionQuery', () => {
   test('resolves to null when the refresh cookie is rejected', async () => {
     // Arrange
-    mockRefresh(() => new HttpResponse(null, { status: 401 }));
+    mockRefreshFailure(() => new HttpResponse(null, { status: 401 }));
 
     // Act
     const result = await queryClient.fetchQuery(sessionQuery);
@@ -80,7 +97,7 @@ describe('sessionQuery', () => {
 
   test('rejects when the refresh fails for another reason', async () => {
     // Arrange
-    mockRefresh(() => new HttpResponse(null, { status: 500 }));
+    mockRefreshFailure(() => new HttpResponse(null, { status: 500 }));
 
     // Act
     const result = queryClient.fetchQuery(sessionQuery);
@@ -94,7 +111,7 @@ describe('a 401 response', () => {
   test('refreshes the session once and retries with the new access token', async () => {
     // Arrange
     setSession(session(1, 'expired'));
-    const refresh = mockRefresh(() => HttpResponse.json(session(1, 'fresh')));
+    const refresh = mockRefresh(session(1, 'fresh'));
     const headers = mockProtected('fresh');
 
     // Act
@@ -111,7 +128,7 @@ describe('a 401 response', () => {
   test('is not retried a second time', async () => {
     // Arrange
     setSession(session(1, 'expired'));
-    const refresh = mockRefresh(() => HttpResponse.json(session(1, 'fresh')));
+    const refresh = mockRefresh(session(1, 'fresh'));
     const headers = mockProtected(null);
 
     // Act
@@ -126,7 +143,7 @@ describe('a 401 response', () => {
 
   test.each(['/api/auth/login', '/api/auth/register'])('from %s is not refreshed', async (url) => {
     // Arrange
-    const refresh = mockRefresh(() => HttpResponse.json(session(1, 'fresh')));
+    const refresh = mockRefresh(session(1, 'fresh'));
     worker.use(http.post(url, () => new HttpResponse(null, { status: 401 })));
 
     // Act
@@ -140,7 +157,7 @@ describe('a 401 response', () => {
 
   test('from the refresh endpoint itself is not refreshed again', async () => {
     // Arrange
-    const refresh = mockRefresh(() => new HttpResponse(null, { status: 401 }));
+    const refresh = mockRefreshFailure(() => new HttpResponse(null, { status: 401 }));
 
     // Act
     const result = apiClient({ url: REFRESH_URL, method: 'POST' });
@@ -154,7 +171,7 @@ describe('a 401 response', () => {
   test('rethrows the original error when the refresh cookie is gone too', async () => {
     // Arrange
     setSession(session(1, 'expired'));
-    const refresh = mockRefresh(() => new HttpResponse(null, { status: 401 }));
+    const refresh = mockRefreshFailure(() => new HttpResponse(null, { status: 401 }));
     const headers = mockProtected('fresh');
 
     // Act
@@ -174,7 +191,7 @@ describe('a 401 response', () => {
   test('is not retried when the refresh signs in a different user', async () => {
     // Arrange
     setSession(session(1, 'expired'));
-    mockRefresh(() => HttpResponse.json(session(2, 'fresh')));
+    mockRefresh(session(2, 'fresh'));
     const headers = mockProtected('fresh');
 
     // Act
@@ -191,7 +208,7 @@ describe('a 401 response', () => {
   test('from parallel requests shares one refresh', async () => {
     // Arrange
     setSession(session(1, 'expired'));
-    const refresh = mockRefresh(() => HttpResponse.json(session(1, 'fresh')));
+    const refresh = mockRefresh(session(1, 'fresh'));
     mockProtected('fresh');
 
     // Act
@@ -208,7 +225,7 @@ describe('the refresh lock', () => {
   test('holds the refresh back while another tab holds the lock', async () => {
     // Arrange
     setSession(session(1, 'expired'));
-    const refresh = mockRefresh(() => HttpResponse.json(session(1, 'fresh')));
+    const refresh = mockRefresh(session(1, 'fresh'));
     mockProtected('fresh');
     let releaseLock = () => {};
     const otherTab = new Promise<void>((acquired) => {
@@ -240,16 +257,14 @@ describe('the refresh lock', () => {
   test('is released when the refresh fails on the network', async () => {
     // Arrange
     setSession(session(1, 'expired'));
-    let refreshFails = true;
-    mockRefresh(() =>
-      refreshFails ? HttpResponse.error() : HttpResponse.json(session(1, 'fresh'))
-    );
+    // The first refresh fails on the network; later ones fall through to the generated handler.
+    mockRefresh(session(1, 'fresh'));
+    mockRefreshFailure(() => HttpResponse.error(), { once: true });
     mockProtected('fresh');
 
     // Act
     const failed = getProtected();
     await expect(failed).rejects.toBeDefined();
-    refreshFails = false;
     const retried = getProtected();
 
     // Assert
