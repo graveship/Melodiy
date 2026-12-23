@@ -12,6 +12,7 @@
       "**/.vscode/**/*",
       "**/index.html",
       "**/vite.config.ts",
+      "**/vitest.config.ts",
       "**/.storybook/**/*",
       "!**/src/routeTree.gen.ts"
     ]

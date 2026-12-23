@@ -18,6 +18,10 @@
       "dependsOn": ["^build", "^generate", "generate"],
       "outputs": []
     },
+    "test": {
+      "dependsOn": ["^build", "^generate", "generate"],
+      "outputs": []
+    },
     "generate": {
       "inputs": ["schema/**", "orval.config.ts", "src/http/**"],
       "outputs": ["src/generated/**"]

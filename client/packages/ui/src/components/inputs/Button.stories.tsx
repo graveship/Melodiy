@@ -109,10 +109,16 @@ export const Disabled = meta.story({
 /** A spinner replaces the leading icon; clicks are blocked, but the button keeps focus. */
 export const Loading = meta.story({
   args: { loading: true, size: 'large', leadingIcon: <Upload />, children: 'Button' },
-  play: async ({ canvas }) => {
+  play: async ({ args, canvas, userEvent }) => {
     const button = canvas.getByRole('button', { name: 'Button' });
     await expect(button).toHaveAttribute('aria-busy', 'true');
     await expect(button).toHaveAttribute('aria-disabled', 'true');
+    // Still reachable with the keyboard, but pressing it does nothing.
+    await userEvent.tab();
+    await expect(button).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await userEvent.keyboard(' ');
+    await expect(args.onClick).not.toHaveBeenCalled();
   }
 });
 

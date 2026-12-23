@@ -45,12 +45,18 @@ catalog:
   "@testing-library/react": "16.3.3"
   "@testing-library/dom": "10.4.2"
   jsdom: "31.0.1"
+  "@vitest/browser": "5.1.2"
+  "@vitest/browser-playwright": "5.1.2"
+  playwright: "1.66.1"
+  msw: "3.0.13"
+  "@faker-js/faker": "10.6.0"
 
   # storybook
   storybook: "11.0.3"
   "@storybook/react-vite": "11.0.3"
   "@storybook/addon-docs": "11.0.3"
   "@storybook/addon-a11y": "11.0.3"
+  "@storybook/addon-vitest": "11.0.3"
   react-docgen: "8.0.4"
 
   # other
