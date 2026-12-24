@@ -21,7 +21,7 @@ jobs:
       contents: read
     uses: ./.github/workflows/checks.yml
 
-  build-and-push:
+  image:
     needs: checks
     if: ${{ !cancelled() && (github.event_name == 'pull_request' || needs.checks.result == 'success') }}
     runs-on: ubuntu-latest
