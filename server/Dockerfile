@@ -1,11 +1,15 @@
 # Client
-FROM node:22-alpine AS frontend-build
+FROM node:26-alpine AS frontend-build
 WORKDIR /client
 
-RUN corepack enable
+RUN npm install -g corepack && corepack enable
+
+# Restore from pnpm-lock first to utilise cache
+COPY client/package.json client/pnpm-lock.yaml client/pnpm-workspace.yaml ./
+RUN pnpm fetch
 
 COPY client/ .
-RUN pnpm install --frozen-lockfile
+RUN pnpm install --offline --frozen-lockfile
 RUN pnpm turbo build --filter=@melodiy/web
 
 # Server
@@ -25,18 +29,17 @@ RUN dotnet publish Melodiy.Web/Melodiy.Web.csproj \
     -c Release \
     -o /app/publish \
     --no-restore \
-    --no-self-contained
+    --no-self-contained \
+    -p:UseAppHost=false
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
+FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled-extra AS final
 WORKDIR /app
-
 
 COPY --from=backend-build /app/publish .
 COPY --from=frontend-build /client/apps/web/dist ./wwwroot
 
 USER $APP_UID
 
-ENV ASPNETCORE_URLS=http://+:8080
 EXPOSE 8080
 
 ENTRYPOINT ["dotnet", "Melodiy.Web.dll"]
