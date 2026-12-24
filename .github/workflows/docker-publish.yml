@@ -14,7 +14,16 @@ env:
   IMAGE_NAME: ghcr.io/graveship/melodiy
 
 jobs:
-  build-and-push:
+  # PRs skip this checks.yml already runs on them by itself in parallel
+  checks:
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/checks.yml
+
+  image:
+    needs: checks
+    if: ${{ !cancelled() && (github.event_name == 'pull_request' || needs.checks.result == 'success') }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -30,7 +39,7 @@ jobs:
         with:
           images: ${{ env.IMAGE_NAME }}
           tags: |
-            type=ref,event=branch
+            type=edge,branch=main
             type=ref,event=pr
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}

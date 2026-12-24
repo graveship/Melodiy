@@ -1,13 +1,11 @@
 name: checks
 
-# No `paths:` filter: a required check that a filter skips stays "Expected" and blocks the PR.
 on:
-  push:
-    branches:
-      - 'main'
   pull_request:
     branches:
       - 'main'
+  # docker-publish.yml runs these checks before it pushes an image (main and v* tags)
+  workflow_call:
 
 permissions:
   contents: read
