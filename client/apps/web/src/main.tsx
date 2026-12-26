@@ -1,11 +1,11 @@
 import { queryClient } from '@melodiy/api-client';
 import { Outlet, type RouterIds, router } from '@melodiy/router';
-import { Homepage } from '@melodiy/ui';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { RouterProvider } from '@tanstack/react-router';
 import ReactDOM from 'react-dom/client';
 import { AppLayout } from './layouts/AppLayout';
 import { AuthLayout } from './layouts/auth/AuthLayout';
+import { HomePage } from './pages/home/HomePage';
 import { LoginPage } from './pages/login/LoginPage';
 import { RegisterPage } from './pages/register/RegisterPage';
 import { RootComponent } from './rootComponent';
@@ -16,7 +16,10 @@ import { RootComponent } from './rootComponent';
 const routerMap = {
   // App
   '/_app': AppLayout,
-  '/_app/': Homepage,
+  '/_app/': HomePage,
+  '/_app/search': HomePage,
+  '/_app/library': HomePage,
+  '/_app/uploads': HomePage,
 
   // Auth
   '/_auth': AuthLayout,
@@ -47,6 +50,9 @@ const errorComponentMap = {
   '/_auth': null,
   '/_auth/login': null,
   '/_auth/register': null,
+  '/_app/search': null,
+  '/_app/library': null,
+  '/_app/uploads': null,
   __root__: null
 } as const satisfies Record<RouterIds, React.ComponentType<unknown> | null>;
 

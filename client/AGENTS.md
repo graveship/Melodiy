@@ -1,3 +1,7 @@
+## Target screens
+
+The web app targets desktop and laptop screens. Phones will get a separate mobile app, so design and check layouts at desktop and laptop sizes, and leave out mobile navigation and phone breakpoints.
+
 ## Package layers
 
 Dependencies only point down this list. Never import "upwards", or Turborepo stops with a cyclic-dependency error.

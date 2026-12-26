@@ -11,7 +11,8 @@ export const router = createRouter({
   defaultPreload: 'intent',
   defaultPreloadStaleTime: 0,
   defaultPendingComponent: () => <div>Loading from global pending component...</div>,
-  scrollRestoration: true
+  scrollRestoration: true,
+  scrollToTopSelectors: ['[data-scroll-restoration-id="main"]']
 });
 
 export type RouterType = typeof router;
