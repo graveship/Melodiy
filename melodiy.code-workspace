@@ -8,6 +8,10 @@
     "files.exclude": {
       "client": true,
       "server": true
-    }
+    },
+    "tailwindCSS.experimental.configFile": {
+      "client/apps/web/src/styles.css": "client/**"
+    },
+    "tailwindCSS.classFunctions": ["cn", "cva"]
   }
 }
