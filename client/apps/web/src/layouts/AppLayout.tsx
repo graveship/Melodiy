@@ -4,7 +4,8 @@ import { Button } from '@melodiy/ui';
 import { useQuery } from '@tanstack/react-query';
 import { Sidebar } from './sidebar/Sidebar';
 
-// TODO: Temporary will be moved to navbar
+// @ts-expect-error TS6133: unused for now
+// biome-ignore lint/correctness/noUnusedVariables: Temporary will be moved to navbar
 function SignOutButton() {
   // Sign out locally even if the server call fails (cookie already gone, offline).
   const logout = useLogout({
