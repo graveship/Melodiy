@@ -57,8 +57,8 @@ For every change to how the UI looks (you create, change, or delete a component,
 2. `/write-stories`: every component you create or change gets stories, written with the current best practices for this Storybook version and this project, in the story format above.
 3. Check the stories compile, render and pass:
    ```sh
-   pnpm --filter <package> typecheck            # stories type-check against their components
-   pnpm --filter @melodiy/storybook build       # every story builds
+   pnpm typecheck --filter=<package>            # stories type-check against their components
+   pnpm build-storybook                         # every story builds
    pnpm test                                    # every story and unit test passes (see Tests)
    pnpm check                                   # Biome lint and format
    ```
