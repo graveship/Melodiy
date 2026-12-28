@@ -1,3 +1,7 @@
+## Target screens
+
+The web app targets desktop and laptop screens. Phones will get a separate mobile app, so design and check layouts at desktop and laptop sizes, and leave out mobile navigation and phone breakpoints.
+
 ## Package layers
 
 Dependencies only point down this list. Never import "upwards", or Turborepo stops with a cyclic-dependency error.
@@ -53,8 +57,8 @@ For every change to how the UI looks (you create, change, or delete a component,
 2. `/write-stories`: every component you create or change gets stories, written with the current best practices for this Storybook version and this project, in the story format above.
 3. Check the stories compile, render and pass:
    ```sh
-   pnpm --filter <package> typecheck            # stories type-check against their components
-   pnpm --filter @melodiy/storybook build       # every story builds
+   pnpm typecheck --filter=<package>            # stories type-check against their components
+   pnpm build-storybook                         # every story builds
    pnpm test                                    # every story and unit test passes (see Tests)
    pnpm check                                   # Biome lint and format
    ```

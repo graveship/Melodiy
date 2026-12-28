@@ -9,7 +9,7 @@ declare module '@tanstack/react-router' {
   }
 }
 
-export type { ErrorComponentProps } from '@tanstack/react-router';
+export type { ErrorComponentProps, LinkProps } from '@tanstack/react-router';
 // By re exporting the api from TanStack router, we can enforce that other packages
 // rely on this one instead, making the type register being applied
 export {
@@ -25,4 +25,5 @@ export {
   useRouteContext,
   useRouter
 } from '@tanstack/react-router';
+
 export { router };
